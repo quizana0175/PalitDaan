@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import loginlogo from '../assets/loginlogo.png';
-import logocit from '../assets/logocit.png';
+import syslogo from '../assets/syslogo.png';
 import { registerUser } from '../utils/auth';
 
 export default function SignUp() {
@@ -36,7 +36,7 @@ export default function SignUp() {
     return (
         <div style={styles.page}>
             <div style={styles.header}>
-                    <img src={logocit} alt="CIT-U logocit" style={styles.logocit} />
+                    <img src={syslogo} alt="Palit Daan Logo" style={styles.syslogo} />
                 <h1 style={styles.heading}>Sign up</h1>  
                 <div style={styles.headerSpacer} />
             </div>
@@ -141,7 +141,7 @@ const styles = {
     page: {
         minHeight: '100vh',
         width: '100%',
-        backgroundColor: '#000000',
+        backgroundColor: '#103B2A',
         fontFamily: "'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
         padding: '30px 50px',
         boxSizing: 'border-box',
@@ -160,15 +160,16 @@ const styles = {
         color: '#ffffff',
         textAlign: 'center',
     },
-    logocitWrap: {
+    syslogoWrap: {
         display: 'flex',
         justifyContent: 'center',
     },
-    logocit: {
-        width: '242px',
-        height: '171px',
+    syslogo: {
+        width: '250px',
+        height: '250px',
+        borderRadius: '50%',
     },
-    logocitPlaceholder: {
+    syslogoPlaceholder: {
         width: '64px',
         height: '64px',
         borderRadius: '50%',

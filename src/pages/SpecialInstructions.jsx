@@ -83,12 +83,12 @@ export default function SpecialInstructions() {
         <div className="si-container">
             {/* Left Column: Input Form */}
             <div className="si-left">
-                <h1 className="si-title">Special Instructions</h1>
+                <h1 className="si-title">Mga Pagtugon</h1>
                 <p className="si-subtitle">
-                    Add comments or allergen notes before confirming your order
+                    Idugang ang mga komento o nota sa allergen sa wala pa nimo kumpirmahon ang imong order.
                 </p>
 
-                <h3 className="si-section-title">Comments / Special Requests</h3>
+                <h3 className="si-section-title">Hangyu / Pagtugon</h3>
                 <textarea
                     rows="6"
                     className="si-textarea"
@@ -98,7 +98,7 @@ export default function SpecialInstructions() {
                 />
 
                 <h3 className="si-section-title-spaced">Allergen Concerns</h3>
-                <p className="si-hint">Select all that apply:</p>
+                <p className="si-hint">Pili-a tanang pwedi:</p>
 
                 <div className="si-allergen-group">
                     <button onClick={handleNutsClick} className={nutsClass}>
@@ -143,7 +143,7 @@ export default function SpecialInstructions() {
             <div className="si-right">
                 <div className="si-summary-card">
                     <div>
-                        <h2 className="si-summary-heading">Order Summary</h2>
+                        <h2 className="si-summary-heading">Mga Pinalit</h2>
 
                         <div className="si-summary-item">
                             <div className="si-summary-item-row">
@@ -156,12 +156,12 @@ export default function SpecialInstructions() {
 
                     <div>
                         <div className="si-total-row">
-                            <span className="si-total-label">TOTAL:</span>
+                            <span className="si-total-label">Tanan:</span>
                             <span className="si-total-price">₱{food.price.toFixed(2)}</span>
                         </div>
 
                         <button onClick={handleConfirmOrder} className="si-confirm-btn">
-                            Add to Cart
+                            Ibutang sa Cart
                         </button>
                     </div>
                 </div>

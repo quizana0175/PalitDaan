@@ -21,13 +21,13 @@ export default function OrderHistory() {
     return (
         <div className="oh-container">
             <div className="oh-header">
-                <h1>Order History</h1>
-                <p>View all your previous and pending orders</p>
+                <h1>Mga Pinalit</h1>
+                <p>Tan-awa ang imo mga nakompleto nga order.</p>
             </div>
 
             {orders.length === 0 ? (
                 <div className="oh-empty-state">
-                    <p>No completed orders found. Once you pay for your pending orders, they will appear here!</p>
+                    <p>Walay nakompleto nga order nga nakita. Kung magbayad ka para sa imo mga pending order, ipakita ini dinhi!</p>
                 </div>
             ) : (
                 <div className="oh-table-wrapper">
@@ -56,7 +56,7 @@ export default function OrderHistory() {
                                     </td>
                                     <td style={{ textAlign: 'center' }}>
                                         <button className="oh-view-btn" onClick={() => setSelectedOrder(order)}>
-                                            View
+                                            Tan-awa ang Resibo
                                         </button>
                                     </td>
                                 </tr>
@@ -71,7 +71,7 @@ export default function OrderHistory() {
                 <div className="oh-modal-overlay" onClick={() => setSelectedOrder(null)}>
                     <div className="oh-modal-card" onClick={(e) => e.stopPropagation()}>
                         <div className="oh-modal-header">
-                            <h2>ORDER RECEIPT</h2>
+                            <h2>Resibo</h2>
                             <button className="oh-modal-close" onClick={() => setSelectedOrder(null)}>×</button>
                         </div>
 
@@ -85,7 +85,7 @@ export default function OrderHistory() {
                             <div className="receipt-divider"></div>
 
                             <div className="receipt-items-list">
-                                <h3>Items Ordered</h3>
+                                <h3>Piniling mga Pagkaon</h3>
                                 {selectedOrder.items.map((item, idx) => (
                                     <div key={idx} className="receipt-item-row">
                                         <div className="receipt-item-left">
@@ -104,7 +104,7 @@ export default function OrderHistory() {
                                 <>
                                     <div className="receipt-divider"></div>
                                     <div className="receipt-notes-section">
-                                        <h3>Special Requests</h3>
+                                        <h3>Mga Hangyu</h3>
                                         <ul>
                                             {selectedOrder.items.filter(item => item.comment).map((item, idx) => (
                                                 <li key={idx}>
@@ -119,14 +119,14 @@ export default function OrderHistory() {
                             <div className="receipt-divider"></div>
 
                             <div className="receipt-total-row">
-                                <span>TOTAL PAID:</span>
+                                <span>Tanang binayran:</span>
                                 <span>₱{selectedOrder.total.toFixed(2)}</span>
                             </div>
 
                             <div className="receipt-footer-stamp">
                                 <div className="stamp-border">
-                                    <span>CIT-U CANTEEN</span>
-                                    <span>TRANSACTION VERIFIED</span>
+                                    <span>PALIT DAAN</span>
+                                    <span>Nasuta ang Transaksyon</span>
                                 </div>
                             </div>
                         </div>

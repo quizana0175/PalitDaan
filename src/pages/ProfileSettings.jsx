@@ -38,11 +38,7 @@ export default function ProfileSettings() {
       <div style={contentAreaStyle}>
         <header style={heroStyle}>
           <div>
-            <p style={eyebrowStyle}>Account settings</p>
             <h1 style={heroTitleStyle}>Profile Settings</h1>
-            <p style={heroCopyStyle}>
-              Review and update your personal details, communication preferences, and membership information.
-            </p>
           </div>
           <div style={heroActionsStyle}>
             <button type="button" onClick={handleCancel} style={ghostButtonStyle}>
@@ -109,7 +105,6 @@ export default function ProfileSettings() {
               <div style={sectionHeaderStyle}>
                 <div>
                   <h2 style={sectionTitleStyle}>Personal Information</h2>
-                  <p style={sectionSubtitleStyle}>Update the information you share with the restaurant.</p>
                 </div>
               </div>
 

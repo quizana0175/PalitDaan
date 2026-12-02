@@ -24,7 +24,7 @@ function MenuPage() {
       <div className="menu-shell">
         <div className="header1">
           <div className="title-container">
-            <span className="menu-badge">Featured Picks</span>
+            <span className="menu-badge">Gipili nga mga tampok</span>
             <h1>Mga Pagkaon</h1>
             <h5>Tan-awa unsa imo ganahan paliton.</h5>
           </div>

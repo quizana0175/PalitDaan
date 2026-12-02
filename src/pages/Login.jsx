@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import loginlogo from '../assets/loginlogo.png';
-import logocit from '../assets/logocit.png';
+import syslogo from '../assets/syslogo.png';
 import { loginUser } from '../utils/auth';
 
 export default function Login() {
@@ -33,8 +33,8 @@ export default function Login() {
     return (
         <div style={styles.page}>
             <div style={styles.header}>
-                <div style={styles.logocitWrap}>
-                    <img src={logocit} alt="CIT-U logocit" style={styles.logocit} />
+                <div style={styles.syslogoWrap}>
+                    <img src={syslogo} alt="Palit Daan Logo" style={styles.syslogo} />
                 </div>
                 <h1 style={styles.heading}>Login</h1>
             </div>
@@ -77,7 +77,6 @@ export default function Login() {
                     >
                         Create an account
                     </button>
-                    <p style={styles.adminHint}>Admin demo: ID <strong>admin</strong> · Password <strong>admin123</strong></p>
                 </form>
 
                 <div style={styles.imageCard}>
@@ -111,13 +110,14 @@ const styles = {
         color: '#ffffff',
         textAlign: 'center',
     },
-    logocitWrap: {
+    syslogoWrap: {
         display: 'flex',
         justifyContent: 'center',
     },
-    logocit: {
-        width: '242px',
-        height: '171px',
+    syslogo: {
+        width: '250px',
+        height: '250px',
+        borderRadius: '50%',
     },
     content: {
         display: 'flex',
