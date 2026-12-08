@@ -17,9 +17,9 @@ function AdminOnly() {
 export default function MainContent() {
     return (
         <div style={{
-            backgroundColor: '#F3F7F4',
+            backgroundColor: 'var(--pd-ivory)',
             flex: 1,
-            padding: '40px',
+            padding: '32px 40px',
             minHeight: 'calc(100vh - 74px)',
             boxSizing: 'border-box'
         }}>

@@ -1,35 +1,7 @@
 import { useEffect, useState } from 'react';
-import { defaultMenuItems, getMenuItems, saveMenuItems } from '../utils/menu';
+import { addMenuItem, fetchMenuItems, restockMenuItem } from '../utils/menu';
+import { ORDER_STATUSES, fetchAllOrders, updateOrderStatus } from '../utils/orders';
 import '../css/AdminPage.css';
-
-const ORDER_STATUSES = [
-  'Pending Payment',
-  'Paid & Preparing',
-  'Being Prepared',
-  'Ready for Pickup',
-  'Completed',
-  'Canceled',
-];
-
-function readOrders() {
-  const pendingOrders = JSON.parse(localStorage.getItem('pending_orders') || '[]');
-  const orderHistory = JSON.parse(localStorage.getItem('order_history') || '[]');
-  const ordersById = new Map();
-
-  orderHistory.forEach((order) => ordersById.set(order.id, order));
-  pendingOrders.forEach((order) => ordersById.set(order.id, order));
-
-  return Array.from(ordersById.values()).sort((a, b) => {
-    const dateA = new Date(a.createdAt || a.date).getTime();
-    const dateB = new Date(b.createdAt || b.date).getTime();
-    return dateB - dateA;
-  });
-}
-
-function readOrderList(key) {
-  const orders = JSON.parse(localStorage.getItem(key) || '[]');
-  return Array.isArray(orders) ? orders : [];
-}
 
 export default function AdminPage() {
   const [orders, setOrders] = useState([]);
@@ -42,66 +14,84 @@ export default function AdminPage() {
     stock: '',
     image: '',
   });
+  const [activeTab, setActiveTab] = useState('orders');
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    setOrders(readOrders());
-    setMenuItems(getMenuItems());
-  }, []);
-
-  function handleStatusChange(orderId, status) {
-    const order = orders.find((item) => item.id === orderId);
-    if (!order) {
-      setError('That order could not be found. Refresh and try again.');
-      return;
-    }
-
-    const updatedOrder = { ...order, status, statusUpdatedAt: new Date().toISOString() };
-    const pendingOrders = readOrderList('pending_orders');
-    const orderHistory = readOrderList('order_history');
-    const isClosed = status === 'Completed' || status === 'Canceled';
-
-    const updatedPending = isClosed
-      ? pendingOrders.filter((item) => item.id !== orderId)
-      : pendingOrders.some((item) => item.id === orderId)
-        ? pendingOrders.map((item) => item.id === orderId ? updatedOrder : item)
-        : [updatedOrder, ...pendingOrders];
-
-    const updatedHistory = isClosed
-      ? [updatedOrder, ...orderHistory.filter((item) => item.id !== orderId)]
-      : orderHistory.filter((item) => item.id !== orderId);
-
-    localStorage.setItem('pending_orders', JSON.stringify(updatedPending));
-    localStorage.setItem('order_history', JSON.stringify(updatedHistory));
-    setOrders(readOrders());
-    setError('');
-    setMessage(`Order ${orderId} updated to ${status}.`);
+  function showError(text) {
+    setError(text);
+    setMessage('');
   }
 
-  function handleRestock(itemId) {
-    const amount = Number.parseInt(restockAmounts[itemId], 10);
-    if (!Number.isInteger(amount) || amount <= 0) {
-      setError('Enter a restock quantity greater than zero.');
-      setMessage('');
+  function showMessage(text) {
+    setError('');
+    setMessage(text);
+  }
+
+  useEffect(() => {
+    Promise.all([fetchAllOrders(), fetchMenuItems()])
+      .then(([loadedOrders, loadedItems]) => {
+        setOrders(loadedOrders);
+        setMenuItems(loadedItems);
+        setLastUpdated(new Date());
+      })
+      .catch((err) => showError(err.message));
+  }, []);
+
+  async function handleRefreshOrders() {
+    setRefreshing(true);
+    try {
+      const loadedOrders = await fetchAllOrders();
+      setOrders(loadedOrders);
+      setLastUpdated(new Date());
+      showMessage('Orders refreshed.');
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      setRefreshing(false);
+    }
+  }
+
+  const tabs = [
+    { id: 'orders', label: 'Order Management', count: orders.length },
+    { id: 'menu', label: 'Menu & Inventory', count: menuItems.length },
+  ];
+
+  async function handleStatusChange(target, status) {
+    const result = await updateOrderStatus(target, status);
+    if (!result.success) {
+      showError(result.message);
       return;
     }
 
-    const updatedItems = menuItems.map((item) =>
-      item.id === itemId ? { ...item, stock: item.stock + amount } : item
-    );
-    saveMenuItems(updatedItems);
-    setMenuItems(updatedItems);
-    setRestockAmounts({ ...restockAmounts, [itemId]: '' });
-    setError('');
-    setMessage('Inventory restocked.');
+    setOrders((current) => current.map((order) => (order.id === target.id ? result.order : order)));
+    showMessage(`Order ${target.id} updated to ${status}.`);
+  }
+
+  async function handleRestock(itemId) {
+    const amount = Number.parseInt(restockAmounts[itemId], 10);
+    if (!Number.isInteger(amount) || amount <= 0) {
+      showError('Enter a restock quantity greater than zero.');
+      return;
+    }
+
+    try {
+      const updated = await restockMenuItem(itemId, amount);
+      setMenuItems((current) => current.map((item) => (item.id === itemId ? updated : item)));
+      setRestockAmounts({ ...restockAmounts, [itemId]: '' });
+      showMessage('Inventory restocked.');
+    } catch (err) {
+      showError(err.message);
+    }
   }
 
   function handleNewItemChange(event) {
     setNewItem({ ...newItem, [event.target.name]: event.target.value });
   }
 
-  function handleAddItem(event) {
+  async function handleAddItem(event) {
     event.preventDefault();
     const price = Number(newItem.price);
     const stock = Number(newItem.stock);
@@ -109,26 +99,24 @@ export default function AdminPage() {
     if (!newItem.name.trim() || !newItem.description.trim()
       || !Number.isFinite(price) || price < 0
       || !Number.isInteger(stock) || stock < 0) {
-      setError('Enter a name, description, valid price, and whole-number starting stock.');
-      setMessage('');
+      showError('Enter a name, description, valid price, and whole-number starting stock.');
       return;
     }
 
-    const item = {
-      id: Date.now(),
-      name: newItem.name.trim(),
-      description: newItem.description.trim(),
-      price,
-      stock,
-      image: newItem.image.trim() || defaultMenuItems[2].image,
-    };
-    const updatedItems = [...menuItems, item];
-
-    saveMenuItems(updatedItems);
-    setMenuItems(updatedItems);
-    setNewItem({ name: '', description: '', price: '', stock: '', image: '' });
-    setError('');
-    setMessage(`${item.name} was added to the menu.`);
+    try {
+      const item = await addMenuItem({
+        name: newItem.name.trim(),
+        description: newItem.description.trim(),
+        price,
+        stock,
+        image: newItem.image.trim(),
+      });
+      setMenuItems((current) => [...current, item]);
+      setNewItem({ name: '', description: '', price: '', stock: '', image: '' });
+      showMessage(`${item.name} was added to the menu.`);
+    } catch (err) {
+      showError(err.message);
+    }
   }
 
   return (
@@ -145,13 +133,52 @@ export default function AdminPage() {
         </p>
       )}
 
-      <section className="admin-section">
+      <div className="admin-tabs" role="tablist" aria-label="Admin sections">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            id={`admin-tab-${tab.id}`}
+            aria-selected={activeTab === tab.id}
+            aria-controls={`admin-panel-${tab.id}`}
+            className={`admin-tab ${activeTab === tab.id ? 'active' : ''}`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+            <span className="admin-tab-count">{tab.count}</span>
+          </button>
+        ))}
+      </div>
+
+      {activeTab === 'orders' && (
+      <section
+        className="admin-section"
+        role="tabpanel"
+        id="admin-panel-orders"
+        aria-labelledby="admin-tab-orders"
+      >
         <div className="admin-section-heading">
           <div>
             <h2>Order Management</h2>
             <p>Update order status as orders move through preparation and pickup.</p>
           </div>
-          <span className="admin-count">{orders.length} orders</span>
+          <div className="admin-heading-actions">
+            {lastUpdated && (
+              <span className="admin-updated">
+                Updated {lastUpdated.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+              </span>
+            )}
+            <button
+              type="button"
+              className="admin-refresh-button"
+              onClick={handleRefreshOrders}
+              disabled={refreshing}
+            >
+              <span className={`admin-refresh-icon ${refreshing ? 'spinning' : ''}`} aria-hidden="true">↻</span>
+              {refreshing ? 'Refreshing…' : 'Refresh'}
+            </button>
+          </div>
         </div>
 
         {orders.length === 0 ? (
@@ -182,7 +209,7 @@ export default function AdminPage() {
                       <select
                         aria-label={`Status for order ${order.id}`}
                         value={ORDER_STATUSES.includes(order.status) ? order.status : 'Pending Payment'}
-                        onChange={(event) => handleStatusChange(order.id, event.target.value)}
+                        onChange={(event) => handleStatusChange(order, event.target.value)}
                       >
                         {ORDER_STATUSES.map((status) => (
                           <option key={status} value={status}>{status}</option>
@@ -196,14 +223,20 @@ export default function AdminPage() {
           </div>
         )}
       </section>
+      )}
 
-      <section className="admin-section">
+      {activeTab === 'menu' && (
+      <section
+        className="admin-section"
+        role="tabpanel"
+        id="admin-panel-menu"
+        aria-labelledby="admin-tab-menu"
+      >
         <div className="admin-section-heading">
           <div>
             <h2>Menu &amp; Inventory</h2>
             <p>Restock items here. Stock is deducted when a customer places an order.</p>
           </div>
-          <span className="admin-count">{menuItems.length} menu items</span>
         </div>
 
         <div className="admin-inventory-list">
@@ -259,6 +292,7 @@ export default function AdminPage() {
           <button type="submit" className="admin-add-button">Add Item</button>
         </form>
       </section>
+      )}
     </div>
   );
 }

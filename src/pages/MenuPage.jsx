@@ -2,17 +2,20 @@ import FoodCard from "../components/FoodCard";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from 'react';
 import '../css/MenuPage.css';
-import { getMenuItems } from '../utils/menu';
+import { fetchMenuItems } from '../utils/menu';
 
 function MenuPage() {
   const navigate = useNavigate();
   const [cartCount, setCartCount] = useState(0);
   const [foods, setFoods] = useState([]);
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
     setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
-    setFoods(getMenuItems());
+    fetchMenuItems()
+      .then(setFoods)
+      .catch((error) => setLoadError(error.message));
   }, []);
 
   const handleAddToCart = (food) => {
@@ -32,6 +35,8 @@ function MenuPage() {
             🛒 {cartCount > 0 ? `(${cartCount})` : ''}
           </button>
         </div>
+
+        {loadError && <p className="menu-error" role="alert">{loadError}</p>}
 
         <div className="food-grid">
           {foods.map((food) => (

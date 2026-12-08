@@ -56,7 +56,7 @@ export default function SpecialInstructions() {
         existingCart.push(cartItem);
         localStorage.setItem('cart', JSON.stringify(existingCart));
 
-        navigate('/menu');
+        navigate(location.state?.returnTo || '/menu');
     }
 
     var nutsClass = 'si-allergen-btn';

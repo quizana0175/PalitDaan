@@ -24,8 +24,8 @@ export default function ProfileSettings() {
     setProfile((prev) => ({ ...prev, [key]: event.target.value }));
   };
 
-  const handleSave = () => {
-    const result = updateCurrentUser(profile);
+  const handleSave = async () => {
+    const result = await updateCurrentUser(profile);
     alert(result.success ? 'Profile settings saved successfully.' : result.message);
   };
 
@@ -133,7 +133,7 @@ export default function ProfileSettings() {
                     type="text"
                     value={profile.studentId}
                     readOnly
-                    style={{ ...inputStyle, background: '#f1eee9', color: '#777' }}
+                    style={{ ...inputStyle, background: 'var(--pd-surface-muted)', color: 'var(--pd-muted)' }}
                   />
                 </label>
                 <label style={fieldWrapperStyle}>
@@ -176,7 +176,7 @@ const pageWrapperStyle = {
   minHeight: 'calc(100vh - 74px)',
   width: '100%',
   padding: '30px 28px',
-  background: 'linear-gradient(180deg, #E8F1EB 0%, #F3F7F4 50%, #E8F1EB 100%)'
+  background: 'linear-gradient(180deg, var(--pd-sage-100) 0%, var(--pd-sage-100) 50%, var(--pd-sage-100) 100%)'
 };
 
 const contentAreaStyle = {
@@ -200,22 +200,23 @@ const eyebrowStyle = {
   fontWeight: 700,
   letterSpacing: '0.18em',
   textTransform: 'uppercase',
-  color: '#174C35'
+  color: 'var(--pd-primary)'
 };
 
 const heroTitleStyle = {
   margin: '10px 0 12px',
-  fontSize: '42px',
-  lineHeight: '1.05',
-  fontWeight: 800,
-  color: '#2b2b2b'
+  fontSize: '40px',
+  lineHeight: '1.1',
+  fontWeight: 600,
+  fontFamily: 'var(--pd-font-display)',
+  color: 'var(--pd-ink)'
 };
 
 const heroCopyStyle = {
   margin: 0,
   maxWidth: '720px',
   fontSize: '17px',
-  color: '#51423a',
+  color: 'var(--pd-muted)',
   lineHeight: '1.75'
 };
 
@@ -226,25 +227,25 @@ const heroActionsStyle = {
 };
 
 const primaryButtonStyle = {
-  background: '#1B5E3B',
+  background: 'var(--pd-primary)',
   color: '#ffffff',
   border: 'none',
   borderRadius: '999px',
-  padding: '14px 28px',
+  padding: '12px 26px',
   fontSize: '15px',
-  fontWeight: 700,
+  fontWeight: 600,
   cursor: 'pointer',
   boxShadow: '0 12px 30px rgba(23,76,53,0.2)',
 };
 
 const ghostButtonStyle = {
-  background: 'rgba(255,255,255,0.9)',
-  color: '#4a3e35',
-  border: '1px solid rgba(74,62,53,0.16)',
+  background: 'var(--pd-surface)',
+  color: 'var(--pd-ink-soft)',
+  border: '1px solid var(--pd-border-strong)',
   borderRadius: '999px',
-  padding: '14px 26px',
+  padding: '12px 24px',
   fontSize: '15px',
-  fontWeight: 700,
+  fontWeight: 600,
   cursor: 'pointer'
 };
 
@@ -256,9 +257,10 @@ const gridStyle = {
 
 const summaryCardStyle = {
   background: '#ffffff',
-  borderRadius: '28px',
+  borderRadius: 'var(--pd-radius-lg)',
   padding: '32px',
-  boxShadow: '0 22px 55px rgba(16, 24, 40, 0.08)',
+  border: '1px solid var(--pd-border)',
+  boxShadow: 'var(--pd-shadow-sm)',
   display: 'flex',
   flexDirection: 'column',
   gap: '24px'
@@ -268,7 +270,7 @@ const profileBadgeStyle = {
   width: '100px',
   height: '100px',
   borderRadius: '50%',
-  background: 'linear-gradient(135deg, #1B5E3B 0%, #4B956C 100%)',
+  background: 'linear-gradient(135deg, var(--pd-forest-600) 0%, var(--pd-forest-500) 100%)',
   display: 'grid',
   placeItems: 'center',
   boxShadow: '0 16px 30px rgba(23,76,53,0.18)'
@@ -277,28 +279,30 @@ const profileBadgeStyle = {
 const profileInitialStyle = {
   color: '#ffffff',
   fontSize: '34px',
-  fontWeight: 800
+  fontWeight: 600,
+  fontFamily: 'var(--pd-font-display)'
 };
 
 const summaryLabelStyle = {
   margin: '0 0 4px',
-  color: '#8f7562',
+  color: 'var(--pd-muted)',
   textTransform: 'uppercase',
-  letterSpacing: '0.15em',
+  letterSpacing: '0.14em',
   fontSize: '12px',
   fontWeight: 700
 };
 
 const summaryTitleStyle = {
   margin: '0 0 8px',
-  fontSize: '28px',
-  fontWeight: 800,
-  color: '#1f1d1b'
+  fontSize: '26px',
+  fontWeight: 600,
+  fontFamily: 'var(--pd-font-display)',
+  color: 'var(--pd-ink)'
 };
 
 const summaryDetailStyle = {
   margin: 0,
-  color: '#6a5c50',
+  color: 'var(--pd-muted)',
   fontSize: '15px',
   lineHeight: '1.75'
 };
@@ -309,15 +313,16 @@ const summaryBlocksStyle = {
 };
 
 const summaryBlockStyle = {
-  background: '#E8F1EB',
-  borderRadius: '22px',
+  background: 'var(--pd-sage-50)',
+  border: '1px solid var(--pd-border)',
+  borderRadius: 'var(--pd-radius)',
   padding: '18px 20px'
 };
 
 const summaryBlockTitle = {
   display: 'block',
   marginBottom: '6px',
-  color: '#7e675a',
+  color: 'var(--pd-muted)',
   fontSize: '13px',
   fontWeight: 700,
   textTransform: 'uppercase',
@@ -325,7 +330,7 @@ const summaryBlockTitle = {
 };
 
 const summaryBlockValue = {
-  color: '#2b2420',
+  color: 'var(--pd-ink)',
   fontSize: '18px',
   fontWeight: 700
 };
@@ -337,7 +342,7 @@ const infoListStyle = {
 
 const infoLabelStyle = {
   margin: 0,
-  color: '#8f7562',
+  color: 'var(--pd-muted)',
   fontSize: '13px',
   fontWeight: 700,
   textTransform: 'uppercase',
@@ -346,16 +351,17 @@ const infoLabelStyle = {
 
 const infoTextStyle = {
   margin: '6px 0 0',
-  color: '#4d4238',
+  color: 'var(--pd-ink-soft)',
   fontSize: '15px',
   lineHeight: '1.7'
 };
 
 const formCardStyle = {
   background: '#ffffff',
-  borderRadius: '28px',
+  borderRadius: 'var(--pd-radius-lg)',
   padding: '32px',
-  boxShadow: '0 22px 55px rgba(16, 24, 40, 0.08)'
+  border: '1px solid var(--pd-border)',
+  boxShadow: 'var(--pd-shadow-sm)'
 };
 
 const sectionStyle = {
@@ -373,14 +379,15 @@ const sectionHeaderStyle = {
 const sectionTitleStyle = {
   margin: 0,
   fontSize: '24px',
-  fontWeight: 800,
-  color: '#2b2b2b'
+  fontWeight: 600,
+  fontFamily: 'var(--pd-font-display)',
+  color: 'var(--pd-ink)'
 };
 
 const sectionSubtitleStyle = {
   margin: '10px 0 0',
   fontSize: '15px',
-  color: '#6a5c50',
+  color: 'var(--pd-muted)',
   lineHeight: '1.7'
 };
 
@@ -405,7 +412,7 @@ const fieldWrapperStyleFull = {
 
 const fieldLabelStyle = {
   margin: 0,
-  color: '#4a4037',
+  color: 'var(--pd-ink-soft)',
   fontSize: '14px',
   fontWeight: 700
 };
@@ -413,10 +420,10 @@ const fieldLabelStyle = {
 const inputStyle = {
   width: '100%',
   padding: '14px 16px',
-  borderRadius: '18px',
-  border: '1px solid #e6d4c5',
-  background: '#fcfaf7',
-  color: '#3f332d',
+  borderRadius: 'var(--pd-radius-sm)',
+  border: '1px solid var(--pd-border-strong)',
+  background: 'var(--pd-surface)',
+  color: 'var(--pd-ink-soft)',
   fontSize: '15px',
   outline: 'none',
   boxSizing: 'border-box'
@@ -426,10 +433,10 @@ const textareaStyle = {
   width: '100%',
   minHeight: '150px',
   padding: '14px 16px',
-  borderRadius: '18px',
-  border: '1px solid #e6d4c5',
-  background: '#fcfaf7',
-  color: '#3f332d',
+  borderRadius: 'var(--pd-radius-sm)',
+  border: '1px solid var(--pd-border-strong)',
+  background: 'var(--pd-surface)',
+  color: 'var(--pd-ink-soft)',
   fontSize: '15px',
   outline: 'none',
   boxSizing: 'border-box',

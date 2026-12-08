@@ -48,7 +48,7 @@ Status reflects the current state of the repository (`main`).
 - **User story:** As a customer, I want to create an account using my ID number and email so that my orders are linked to me.
 - **Acceptance criteria:**
   - All required fields (ID number, email, first/last name, password) must be filled, otherwise an error is shown.
-  - Password must be at least 6 characters and match the confirmation field.
+  - Password must be 8–64 characters with an uppercase letter, a lowercase letter, a number and a symbol, no spaces, must not contain the ID number, and must match the confirmation field. The form shows each rule live and enables Sign up only when all pass; the server checks the rules again in Appwrite mode.
   - Duplicate ID numbers or emails are rejected with a clear message.
   - On success the user can log in with the new credentials.
 - **Dependencies:** none
@@ -156,7 +156,7 @@ Status reflects the current state of the repository (`main`).
   - Selecting an order opens a receipt with items, instructions and total.
 - **Dependencies:** ORD-02
 
-#### ORD-04 — Orders scoped to the logged-in customer (S) — *Not started*
+#### ORD-04 — Orders scoped to the logged-in customer (S) — *Partial: done in Appwrite mode (row permissions), not in offline mode*
 - **User story:** As a customer on a shared device, I want to see only my own orders so that my order data stays private.
 - **Acceptance criteria:**
   - Each order stores the customer's ID number.
@@ -166,8 +166,8 @@ Status reflects the current state of the repository (`main`).
 ### EPIC PROF — Profile & Dashboard
 
 #### PROF-01 — Customer dashboard (S) — *Implemented*
-- **User story:** As a customer, I want a home dashboard with popular picks so that I can start an order quickly.
-- **Acceptance criteria:** Dashboard shows a greeting, popular items and a shortcut to the menu.
+- **User story:** As a customer, I want the whole menu and my previous purchases on the dashboard so that I can order quickly without extra clicks.
+- **Acceptance criteria:** Dashboard shows a greeting, a cart shortcut, every menu item with stock and an "Ibutang sa cart" button, and a "Palit ka ani ug balik?" section listing up to 4 items from past orders (most recent first, only items still on the menu). Logout is in the top bar beside Profile.
 - **Dependencies:** MENU-01
 
 #### PROF-02 — Profile settings (S) — *Implemented*
@@ -189,16 +189,20 @@ Status reflects the current state of the repository (`main`).
 - **Acceptance criteria:** README, CONTRIBUTING, `docs/requirements.md`, `docs/architecture.md`, `docs/team-roles.md` exist and are current.
 - **Dependencies:** none
 
-#### QA-03 — Hash stored passwords (S) — *Not started*
+#### QA-03 — Hash stored passwords (S) — *Implemented in Appwrite mode (Appwrite Auth); offline mode still plain text*
 - **User story:** As a user, I want my password not stored in plain text so that it is not exposed if the device is shared.
 - **Acceptance criteria:** Passwords are stored as salted hashes; login compares hashes; existing demo accounts still work.
 - **Dependencies:** AUTH-01, AUTH-02
 
-#### QA-04 — Backend API and database (W for this release) — *Not started*
+#### QA-04 — Backend REST API and database (S) — *Implemented (Appwrite)*
 - **User story:** As the canteen, I want orders stored on a server so that staff see orders placed from any device.
-- **Acceptance criteria:** Orders, users and menu are persisted in a database via an API; local storage is no longer the source of truth.
+- **Acceptance criteria:**
+  - With Appwrite configured, users, menu and orders are stored in a database and accessed through a REST API; local storage holds only the cart and a session cache.
+  - Passwords are handled by Appwrite Auth.
+  - Appwrite permissions and the api function stop customers from reading other customers' orders or changing menu items, stock, prices or roles.
+  - Without Appwrite settings the app still runs in offline demo mode.
 - **Dependencies:** all M features
-- **Note:** Required before real deployment; out of scope for the MVP demo.
+- **Implementation:** `appwrite/setup.mjs`, `appwrite/functions/api/`, `src/lib/appwriteClient.js`, `src/utils/`. See `docs/architecture.md`.
 
 ## 7. Backlog Summary
 
@@ -218,13 +222,13 @@ Status reflects the current state of the repository (`main`).
 | ORD-01 | Pending orders & payment | ORD | M | Implemented |
 | ORD-02 | Admin: manage order status | ORD | M | Implemented |
 | ORD-03 | Order history & receipt | ORD | S | Implemented |
-| ORD-04 | Orders scoped to customer | ORD | S | Not started |
+| ORD-04 | Orders scoped to customer | ORD | S | Partial (Appwrite mode) |
 | PROF-01 | Customer dashboard | PROF | S | Implemented |
 | PROF-02 | Profile settings | PROF | S | Implemented |
 | QA-01 | Automated tests | QA | M | In progress |
 | QA-02 | Documentation & conventions | QA | M | In progress |
-| QA-03 | Hash stored passwords | QA | S | Not started |
-| QA-04 | Backend API & database | QA | W | Not started |
+| QA-03 | Hash stored passwords | QA | S | Implemented (Appwrite mode) |
+| QA-04 | Backend REST API & database | QA | S | Implemented |
 
 **Totals:** 6 epics, 21 features.
 
@@ -232,11 +236,10 @@ Status reflects the current state of the repository (`main`).
 
 The **first working release** is a front-end demo that a canteen could trial on a single kiosk/device. It includes all **Must have** features:
 
-> AUTH-01 to AUTH-04, MENU-01 to MENU-03, CART-01 to CART-03, ORD-01, ORD-02, QA-01, QA-02
 
 **Rationale:** these cover the complete ordering loop — register → log in → browse → customise → order → pay → admin prepares → pickup — plus enough testing and documentation to work as a team.
 
-**Deferred after MVP:** MENU-04, ORD-04, QA-03 (next release), and QA-04 (backend), which is required before real multi-device use.
+**Deferred after MVP:** MENU-04, and the offline-mode parts of ORD-04 and QA-03. QA-04 (Appwrite backend) was brought forward so the app can be used from multiple devices.
 
 ## 9. Non-Functional Requirements
 

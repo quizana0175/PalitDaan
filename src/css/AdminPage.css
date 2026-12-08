@@ -3,13 +3,13 @@
     gap: 24px;
     max-width: 1200px;
     margin: 0 auto;
-    color: #20372a;
+    color: var(--pd-ink);
 }
 
 .admin-header {
     padding: 28px 32px;
     border-radius: 20px;
-    background: linear-gradient(135deg, #103b2a, #1b5e3b);
+    background: linear-gradient(135deg, var(--pd-forest-900), var(--pd-forest-600));
     color: #fff;
 }
 
@@ -33,7 +33,7 @@
 
 .admin-section {
     padding: 24px;
-    border: 1px solid #dce8df;
+    border: 1px solid var(--pd-sage-100);
     border-radius: 18px;
     background: #fff;
     box-shadow: 0 8px 26px rgba(16, 59, 42, 0.07);
@@ -53,21 +53,21 @@
 }
 
 .admin-section-heading h2 {
-    color: #103b2a;
+    color: var(--pd-forest-900);
     font-size: 1.35rem;
 }
 
 .admin-section-heading p {
     margin-top: 5px;
-    color: #607066;
+    color: var(--pd-muted);
 }
 
 .admin-count {
     flex-shrink: 0;
     padding: 7px 12px;
     border-radius: 999px;
-    background: #e8f1eb;
-    color: #174c35;
+    background: var(--pd-sage-100);
+    color: var(--pd-primary);
     font-size: 0.85rem;
     font-weight: 800;
 }
@@ -76,22 +76,22 @@
     margin: 0;
     padding: 12px 16px;
     border-radius: 10px;
-    background: #e8f1eb;
-    color: #174c35;
+    background: var(--pd-sage-100);
+    color: var(--pd-primary);
     font-weight: 700;
 }
 
 .admin-notice-error {
-    background: #fbe0e4;
-    color: #a51d35;
+    background: var(--pd-danger-soft);
+    color: var(--pd-danger);
 }
 
 .admin-empty {
     margin: 0;
     padding: 24px;
     border-radius: 12px;
-    background: #f3f7f4;
-    color: #607066;
+    background: var(--pd-sage-100);
+    color: var(--pd-muted);
     text-align: center;
 }
 
@@ -108,13 +108,13 @@
 .admin-table th,
 .admin-table td {
     padding: 12px 14px;
-    border-bottom: 1px solid #e6eee8;
+    border-bottom: 1px solid var(--pd-sage-100);
     vertical-align: middle;
 }
 
 .admin-table th {
-    background: #e8f1eb;
-    color: #174c35;
+    background: var(--pd-sage-100);
+    color: var(--pd-primary);
     font-size: 0.84rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -123,7 +123,7 @@
 .admin-table td small {
     display: block;
     margin-top: 4px;
-    color: #758279;
+    color: var(--pd-muted);
 }
 
 .admin-table select,
@@ -131,10 +131,10 @@
 .admin-add-form input {
     min-height: 40px;
     padding: 8px 10px;
-    border: 1px solid #cbd9ce;
+    border: 1px solid var(--pd-border);
     border-radius: 8px;
     background: #fff;
-    color: #20372a;
+    color: var(--pd-ink);
     font: inherit;
 }
 
@@ -154,7 +154,7 @@
     gap: 16px;
     padding: 13px 15px;
     border-radius: 12px;
-    background: #f3f7f4;
+    background: var(--pd-sage-100);
 }
 
 .admin-inventory-row strong,
@@ -164,7 +164,7 @@
 
 .admin-inventory-row span {
     margin-top: 4px;
-    color: #607066;
+    color: var(--pd-muted);
     font-size: 0.9rem;
 }
 
@@ -181,7 +181,7 @@
 .admin-add-button {
     border: 0;
     border-radius: 8px;
-    background: #174c35;
+    background: var(--pd-primary);
     color: #fff;
     font: inherit;
     font-weight: 700;
@@ -195,12 +195,12 @@
 .admin-add-form {
     margin-top: 26px;
     padding-top: 22px;
-    border-top: 1px solid #e6eee8;
+    border-top: 1px solid var(--pd-sage-100);
 }
 
 .admin-add-form h3 {
     margin: 0 0 16px;
-    color: #103b2a;
+    color: var(--pd-forest-900);
 }
 
 .admin-add-fields {
@@ -213,14 +213,14 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    color: #405549;
+    color: var(--pd-ink-soft);
     font-size: 0.9rem;
     font-weight: 700;
 }
 
 .admin-add-fields label span {
     display: inline;
-    color: #758279;
+    color: var(--pd-muted);
     font-weight: 400;
 }
 
@@ -235,7 +235,7 @@
 
 .admin-add-button:hover,
 .admin-restock-controls button:hover {
-    background: #103b2a;
+    background: var(--pd-forest-900);
 }
 
 @media (max-width: 720px) {
@@ -255,5 +255,198 @@
 
     .admin-field-wide {
         grid-column: auto;
+    }
+}
+
+/* ── Elegant theme refinements ── */
+.admin-header {
+    border-radius: var(--pd-radius-lg);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(184, 145, 74, 0.25), transparent 40%),
+        linear-gradient(135deg, var(--pd-forest-900), var(--pd-forest-700));
+    box-shadow: var(--pd-shadow-lg);
+}
+
+.admin-header h1 {
+    font-family: var(--pd-font-display);
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.admin-eyebrow {
+    color: var(--pd-gold);
+    letter-spacing: 0.16em;
+}
+
+.admin-section {
+    border: 1px solid var(--pd-border);
+    border-radius: var(--pd-radius-lg);
+    background: var(--pd-surface);
+    box-shadow: var(--pd-shadow-sm);
+}
+
+.admin-section-heading h2,
+.admin-add-form h3 {
+    font-family: var(--pd-font-display);
+    font-weight: 600;
+}
+
+.admin-count {
+    border-radius: var(--pd-radius-pill);
+    background: var(--pd-sage-100);
+    color: var(--pd-forest-700);
+    font-weight: 600;
+}
+
+.admin-table th {
+    color: var(--pd-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.admin-add-button,
+.admin-restock-controls button {
+    border: none;
+    border-radius: var(--pd-radius-pill);
+    background: var(--pd-primary);
+    color: var(--pd-on-primary);
+    font-weight: 600;
+}
+
+.admin-add-button:hover,
+.admin-restock-controls button:hover {
+    background: var(--pd-primary-hover);
+}
+
+.admin-table select,
+.admin-add-form input,
+.admin-restock-controls input {
+    border: 1px solid var(--pd-border-strong);
+    border-radius: var(--pd-radius-sm);
+    background: var(--pd-surface);
+}
+
+/* ── Tabs ── */
+.admin-tabs {
+    display: flex;
+    width: fit-content;
+    gap: 6px;
+    margin: 0 0 20px;
+    padding: 6px;
+    border: 1px solid var(--pd-border);
+    border-radius: var(--pd-radius-pill);
+    background: var(--pd-surface);
+    box-shadow: var(--pd-shadow-sm);
+}
+
+.admin-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--pd-radius-pill);
+    background: transparent;
+    color: var(--pd-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-tab:hover {
+    background: var(--pd-sage-100);
+    color: var(--pd-forest-800);
+}
+
+.admin-tab.active {
+    background: var(--pd-primary);
+    color: var(--pd-on-primary);
+    box-shadow: var(--pd-shadow-sm);
+}
+
+.admin-tab-count {
+    min-width: 24px;
+    padding: 2px 8px;
+    border-radius: var(--pd-radius-pill);
+    background: var(--pd-sage-100);
+    color: var(--pd-forest-700);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.admin-tab.active .admin-tab-count {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+/* ── Refresh ── */
+.admin-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.admin-updated {
+    color: var(--pd-muted);
+    font-size: 0.8rem;
+}
+
+.admin-refresh-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border: 1px solid var(--pd-border-strong);
+    border-radius: var(--pd-radius-pill);
+    background: var(--pd-surface);
+    color: var(--pd-forest-800);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-refresh-button:hover:not(:disabled) {
+    border-color: var(--pd-forest-600);
+    background: var(--pd-sage-100);
+}
+
+.admin-refresh-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.admin-refresh-icon {
+    display: inline-block;
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+.admin-refresh-icon.spinning {
+    animation: admin-spin 0.8s linear infinite;
+}
+
+@keyframes admin-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 720px) {
+    .admin-tabs {
+        width: auto;
+        border-radius: var(--pd-radius);
+    }
+
+    .admin-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 10px 12px;
+        border-radius: var(--pd-radius-sm);
+    }
+
+    .admin-heading-actions {
+        justify-content: space-between;
     }
 }
