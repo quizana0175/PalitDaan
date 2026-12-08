@@ -160,7 +160,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. In short:
 | Member | Role |
 | --- | --- |
 | Quizana, Louise Daniella V. | Project Lead / Developer |
-| _TODO: add team members_ | |
+
 
 See [docs/team-roles.md](docs/team-roles.md) for responsibilities.
 
