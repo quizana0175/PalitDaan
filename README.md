@@ -4,6 +4,26 @@ Palit Daan is a React-based canteen pre-order application. Customers can browse 
 
 Administrators can manage order statuses, add menu items, and restock inventory. The app is currently a front-end demonstration: accounts, menu inventory, cart contents, and orders are stored in the browser's local storage. There is no server-side database or production authentication.
 
+## Problem
+
+During short breaks between classes, canteen queues are long, popular items sell out without warning, and special requests or allergies are often miscommunicated. Palit Daan lets customers order ahead and lets canteen staff see orders and stock before the rush.
+
+## Target Users
+
+- **Customers** (students and staff): browse the menu, order ahead, note allergens, and track orders until pickup.
+- **Canteen administrators**: manage order status, menu items, and stock.
+
+## Project Links
+
+| | |
+| --- | --- |
+| Task board | _TODO: paste Trello/ClickUp board URL_ |
+| Repository | https://github.com/quizana0175/PalitDaan |
+| Requirements & backlog | [docs/requirements.md](docs/requirements.md) |
+| Architecture | [docs/architecture.md](docs/architecture.md) |
+| Team roles | [docs/team-roles.md](docs/team-roles.md) |
+| Contributing guide | [CONTRIBUTING.md](CONTRIBUTING.md) |
+
 ## Features
 
 - Customer registration and sign-in
@@ -29,35 +49,35 @@ Administrators can manage order statuses, add menu items, and restock inventory.
 
 ## Run the Project on Windows
 
-1. Open PowerShell or the VS Code terminal.
+1. Open Command Prompt (press `Win + R`, type `cmd`, press Enter). In VS Code, open a terminal and choose **Command Prompt** from the terminal profile dropdown.
 2. Clone the repository, or change into your existing project folder:
 
-   ```powershell
+   ```bat
    git clone https://github.com/quizana0175/PalitDaan.git
    cd PalitDaan
    ```
 
-   If you already have the project in a folder whose path contains spaces, quote the path, for example:
+   If the project is on another drive or its path contains spaces, use `cd /d` and quote the path, for example:
 
-   ```powershell
-   cd "Z:\L15X11W36\DRAFTS & TEMPS\PalitDaan"
+   ```bat
+   cd /d "Z:\L15X11W36\DRAFTS & TEMPS\PalitDaan"
    ```
 
 3. Install dependencies:
 
-   ```powershell
-   npm.cmd install
+   ```bat
+   npm install
    ```
 
 4. Start the development server:
 
-   ```powershell
-   npm.cmd start
+   ```bat
+   npm start
    ```
 
 5. Open [http://localhost:3000](http://localhost:3000).
 
-Use `Ctrl+C` in the terminal to stop the server. `npm.cmd` avoids PowerShell execution-policy issues with the `npm.ps1` wrapper.
+Press `Ctrl+C` in the terminal to stop the server (answer `Y` if asked "Terminate batch job?").
 
 ## Demo Administrator Account
 
@@ -78,10 +98,10 @@ These are demo credentials, not secure production credentials. Passwords and rol
 
 ## Useful Commands
 
-```powershell
-npm.cmd start
-npm.cmd test -- --watchAll=false
-npm.cmd run build
+```bat
+npm start
+npm test -- --watchAll=false
+npm run build
 ```
 
 The build command creates the production bundle in `build/`.
@@ -90,6 +110,7 @@ The build command creates the production bundle in `build/`.
 
 ```text
 PalitDaan/
+├── docs/                 # requirements, architecture, team roles
 ├── public/
 ├── src/
 │   ├── assets/
@@ -100,124 +121,48 @@ PalitDaan/
 │   └── utils/
 │       ├── auth.js
 │       └── menu.js
+├── tests/                # Jest tests
+├── .env.example
+├── CONTRIBUTING.md
 ├── package.json
 └── README.md
 ```
 
 ## Troubleshooting
 
-- **`npm` is not recognized or PowerShell blocks `npm.ps1`:** install Node.js, reopen the terminal, then use `npm.cmd` commands as shown above.
-- **`package.json` cannot be found:** change into the project directory before running npm.
-- **A dependency is missing:** run `npm.cmd install`.
+- **`'npm' is not recognized as an internal or external command`:** install Node.js, then close and reopen Command Prompt.
+- **`package.json` cannot be found:** change into the project directory (`cd /d <path>`) before running npm.
+- **A dependency is missing:** run `npm install`.
 - **Port 3000 is already in use:** stop the other development server, or use the alternate port offered by the start command.
 
 To reinstall exactly the dependencies recorded in the lockfile:
 
-```powershell
-npm.cmd ci
+```bat
+npm ci
 ```
 
 ---
 
 # 🌱 Contributing
 
-Before making any changes, always pull the latest version of the project.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. In short:
 
-```bash
-git pull origin main
-```
-
-Create a new branch for your feature or fix.
-
-```bash
-git checkout -b feature/your-feature-name
-```
-
-Make your changes and save your files.
-
-Stage your changes.
-
-```bash
-git add .
-```
-
-Commit your changes.
-
-```bash
-git commit -m "Describe your changes"
-```
-
-Push your branch to GitHub.
-
-```bash
-git push origin feature/your-feature-name
-```
-
-Finally, create a Pull Request for review.
-
----
-
-# 📌 Common Git Commands
-
-Clone the repository.
-
-```bash
-git clone https://github.com/quizana0175/PalitDaan.git
-```
-
-Go to the project.
-
-```bash
-cd PalitDaan
-```
-
-Check the current branch.
-
-```bash
-git branch
-```
-
-Check project status.
-
-```bash
-git status
-```
-
-Pull the latest changes.
-
-```bash
-git pull origin main
-```
-
-Create a new branch.
-
-```bash
-git checkout -b feature/branch-name
-```
-
-Stage changes.
-
-```bash
-git add .
-```
-
-Commit changes.
-
-```bash
-git commit -m "Your commit message"
-```
-
-Push your branch.
-
-```bash
-git push origin feature/branch-name
-```
+1. Pick a card on the task board and make sure it has a GitHub issue.
+2. Branch from `main` as `feature/<issue>-<short-name>` or `fix/<issue>-<short-name>`.
+3. Commit with Conventional Commits, e.g. `feat(auth): implement login form`.
+4. Open a pull request that says `Closes #<issue>` and get at least one peer review.
+5. Never commit directly to `main` or commit real secrets.
 
 ---
 
 # 👥 Team
 
-Quizana, Louise Daniella V.
+| Member | Role |
+| --- | --- |
+| Quizana, Louise Daniella V. | Project Lead / Developer |
+| _TODO: add team members_ | |
+
+See [docs/team-roles.md](docs/team-roles.md) for responsibilities.
 
 ---
 
