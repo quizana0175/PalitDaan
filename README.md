@@ -22,7 +22,6 @@ During short breaks between classes, canteen queues are long, popular items sell
 
 | | |
 | --- | --- |
-| Task board | _TODO: paste Trello/ClickUp board URL_ |
 | Repository | https://github.com/quizana0175/PalitDaan |
 | Requirements & backlog | [docs/requirements.md](docs/requirements.md) |
 | Architecture | [docs/architecture.md](docs/architecture.md) |
@@ -31,8 +30,9 @@ During short breaks between classes, canteen queues are long, popular items sell
 
 ## Features
 
-- Customer registration and sign-in
+- Customer registration with password rules (live checklist) and sign-in
 - Food menu with stock availability
+- Dashboard with the full menu and a "Palit ka ani ug balik?" section for previous purchases
 - Cart and order placement, including stock checks
 - Order statuses for payment, preparation, pickup, completion, or cancellation
 - Order history and profile settings
@@ -52,6 +52,49 @@ During short breaks between classes, canteen queues are long, popular items sell
 
 - Node.js 20.6 or later (18 is enough for offline mode only)
 - npm (included with Node.js)
+
+## Quick Start (Command Prompt)
+
+A summary of the steps below. See [Run the Project on Windows](#run-the-project-on-windows) and [Connect to Appwrite](#connect-to-appwrite-rest-api) for details.
+
+1. Open Command Prompt in the project folder:
+
+   ```bat
+   cd /d C:\path\to\PalitDaan
+   ```
+
+2. Install dependencies (first time, or after pulling new changes):
+
+   ```bat
+   npm install
+   ```
+
+3. **First time with Appwrite only:** put your Appwrite settings in `.env.local` (or `.env`), then set up the project. Skip this for offline mode.
+
+   ```bat
+   node --env-file=.env.local appwrite/setup.mjs
+   ```
+
+   If your settings are in `.env`, use `--env-file=.env` instead. Wait for **"Setup complete."**
+
+4. Start the app:
+
+   ```bat
+   npm start
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000). Keep the window open while using the app; press `Ctrl+C`, then `Y`, to stop it.
+
+5. **First time with Appwrite only:** sign up in the app, then make yourself an admin from a **second** Command Prompt window (the first one is running the app):
+
+   ```bat
+   cd /d C:\path\to\PalitDaan
+   node --env-file=.env.local appwrite/setup.mjs make-admin <your ID number>
+   ```
+
+   Log out and back in to see the **Admin Panel**.
+
+**After the first time,** you only need steps 1 and 4. If you change `.env.local` or `.env`, stop the app and run `npm start` again; settings are only read at startup.
 
 ## Run the Project on Windows
 

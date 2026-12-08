@@ -1,7 +1,7 @@
 .oh-container {
     padding: 20px;
-    font-family: system-ui, -apple-system, sans-serif;
-    color: #333;
+    font-family: var(--pd-font-body);
+    color: var(--pd-ink);
 }
 
 .oh-header {
@@ -16,7 +16,7 @@
 
 .oh-header p {
     margin: 0;
-    color: #666;
+    color: var(--pd-muted);
 }
 
 .oh-empty-state {
@@ -29,7 +29,7 @@
 
 .oh-empty-state p {
     font-size: 1.1rem;
-    color: #666;
+    color: var(--pd-muted);
     margin: 0;
 }
 
@@ -48,7 +48,7 @@
 }
 
 .oh-table th {
-    background-color: #174C35;
+    background-color: var(--pd-primary);
     color: white;
     text-align: left;
     padding: 14px 20px;
@@ -58,18 +58,18 @@
 
 .oh-table td {
     padding: 14px 20px;
-    border-bottom: 1px solid #f2f2f2;
-    color: #333;
+    border-bottom: 1px solid var(--pd-border);
+    color: var(--pd-ink);
     font-weight: 500;
 }
 
 .oh-table tbody tr:hover {
-    background-color: #fafafa;
+    background-color: var(--pd-surface-muted);
 }
 
 .oh-order-id-col {
     font-weight: 800;
-    color: #1a1a1a;
+    color: var(--pd-ink);
 }
 
 .oh-amount-col {
@@ -78,8 +78,8 @@
 
 /* Completed status badge */
 .oh-status-badge {
-    background-color: #c2f0d5;
-    color: #198754;
+    background-color: var(--pd-success-soft);
+    color: var(--pd-success);
     padding: 6px 12px;
     border-radius: 12px;
     font-size: 0.85rem;
@@ -89,8 +89,8 @@
 
 /* Action button matching mockup */
 .oh-view-btn {
-    background-color: #E8F1EB;
-    color: #174C35;
+    background-color: var(--pd-sage-100);
+    color: var(--pd-primary);
     border: none;
     padding: 6px 16px;
     font-weight: 700;
@@ -101,7 +101,7 @@
 }
 
 .oh-view-btn:hover {
-    background-color: #174C35;
+    background-color: var(--pd-primary);
     color: white;
 }
 
@@ -135,7 +135,7 @@
 }
 
 .oh-modal-header {
-    background-color: #174C35;
+    background-color: var(--pd-primary);
     color: white;
     padding: 16px 24px;
     display: flex;
@@ -170,16 +170,16 @@
 .receipt-header-details p {
     margin: 0 0 6px 0;
     font-size: 0.95rem;
-    color: #555;
+    color: var(--pd-ink-soft);
 }
 
 .receipt-header-details p strong {
-    color: #1a1a1a;
+    color: var(--pd-ink);
 }
 
 .receipt-paid-tag {
-    background-color: #dcfce7;
-    color: #15803d;
+    background-color: var(--pd-success-soft);
+    color: var(--pd-success);
     padding: 2px 8px;
     border-radius: 4px;
     font-weight: 800;
@@ -187,7 +187,7 @@
 }
 
 .receipt-divider {
-    border-top: 2px dashed #ddd;
+    border-top: 2px dashed var(--pd-border);
     margin: 5px 0;
 }
 
@@ -195,7 +195,7 @@
 .receipt-notes-section h3 {
     margin: 0 0 10px 0;
     font-size: 1.05rem;
-    color: #666;
+    color: var(--pd-muted);
     text-transform: uppercase;
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -216,29 +216,29 @@
 
 .receipt-item-qty {
     font-weight: 700;
-    color: #174C35;
+    color: var(--pd-primary);
 }
 
 .receipt-item-name {
-    color: #1a1a1a;
+    color: var(--pd-ink);
     font-weight: 600;
 }
 
 .receipt-item-allergens {
     font-size: 0.8rem;
-    color: #d9534f;
+    color: var(--pd-danger);
 }
 
 .receipt-item-price {
     font-weight: 700;
-    color: #1a1a1a;
+    color: var(--pd-ink);
 }
 
 .receipt-notes-section ul {
     margin: 0;
     padding-left: 20px;
     font-size: 0.92rem;
-    color: #555;
+    color: var(--pd-ink-soft);
 }
 
 .receipt-notes-section li {
@@ -250,7 +250,7 @@
     justify-content: space-between;
     font-size: 1.3rem;
     font-weight: 900;
-    color: #174C35;
+    color: var(--pd-primary);
 }
 
 /* Authentic verified stamp style */
@@ -261,9 +261,9 @@
 }
 
 .stamp-border {
-    border: 3px double #15803d;
+    border: 3px double var(--pd-success);
     border-radius: 6px;
-    color: #15803d;
+    color: var(--pd-success);
     padding: 6px 16px;
     font-weight: 800;
     font-size: 0.85rem;
@@ -273,4 +273,88 @@
     flex-direction: column;
     transform: rotate(-3deg);
     opacity: 0.85;
+}
+
+/* ── Elegant theme refinements ── */
+.oh-header h1 {
+    font-family: var(--pd-font-display);
+    font-weight: 600;
+    color: var(--pd-ink);
+}
+
+.oh-table-wrapper,
+.oh-empty-state {
+    background: var(--pd-surface);
+    border: 1px solid var(--pd-border);
+    border-radius: var(--pd-radius-lg);
+    box-shadow: var(--pd-shadow-sm);
+}
+
+.oh-table th {
+    background: var(--pd-sage-50);
+    color: var(--pd-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.oh-table tbody tr:hover {
+    background: var(--pd-sage-50);
+}
+
+.oh-order-id-col,
+.oh-amount-col {
+    font-family: var(--pd-font-display);
+    color: var(--pd-forest-800);
+}
+
+.oh-status-badge {
+    border-radius: var(--pd-radius-pill);
+    font-weight: 600;
+    background: var(--pd-success-soft);
+    color: var(--pd-success);
+}
+
+.oh-status-badge.status-canceled {
+    background: var(--pd-danger-soft);
+    color: var(--pd-danger);
+}
+
+.oh-view-btn {
+    border: 1px solid var(--pd-border-strong);
+    border-radius: var(--pd-radius-pill);
+    background: var(--pd-surface);
+    color: var(--pd-forest-800);
+    font-weight: 600;
+}
+
+.oh-view-btn:hover {
+    border-color: var(--pd-primary);
+    background: var(--pd-primary);
+    color: var(--pd-on-primary);
+}
+
+.oh-modal-overlay {
+    background: rgba(12, 36, 25, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.oh-modal-card {
+    border-radius: var(--pd-radius-lg);
+    box-shadow: var(--pd-shadow-lg);
+}
+
+.oh-modal-header h2 {
+    font-family: var(--pd-font-display);
+    font-weight: 600;
+}
+
+.oh-error {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: var(--pd-radius-sm);
+    background: var(--pd-danger-soft);
+    color: var(--pd-danger);
+    font-weight: 500;
 }

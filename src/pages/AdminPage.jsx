@@ -14,6 +14,9 @@ export default function AdminPage() {
     stock: '',
     image: '',
   });
+  const [activeTab, setActiveTab] = useState('orders');
+  const [refreshing, setRefreshing] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
@@ -32,9 +35,29 @@ export default function AdminPage() {
       .then(([loadedOrders, loadedItems]) => {
         setOrders(loadedOrders);
         setMenuItems(loadedItems);
+        setLastUpdated(new Date());
       })
       .catch((err) => showError(err.message));
   }, []);
+
+  async function handleRefreshOrders() {
+    setRefreshing(true);
+    try {
+      const loadedOrders = await fetchAllOrders();
+      setOrders(loadedOrders);
+      setLastUpdated(new Date());
+      showMessage('Orders refreshed.');
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      setRefreshing(false);
+    }
+  }
+
+  const tabs = [
+    { id: 'orders', label: 'Order Management', count: orders.length },
+    { id: 'menu', label: 'Menu & Inventory', count: menuItems.length },
+  ];
 
   async function handleStatusChange(target, status) {
     const result = await updateOrderStatus(target, status);
@@ -110,13 +133,52 @@ export default function AdminPage() {
         </p>
       )}
 
-      <section className="admin-section">
+      <div className="admin-tabs" role="tablist" aria-label="Admin sections">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            id={`admin-tab-${tab.id}`}
+            aria-selected={activeTab === tab.id}
+            aria-controls={`admin-panel-${tab.id}`}
+            className={`admin-tab ${activeTab === tab.id ? 'active' : ''}`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+            <span className="admin-tab-count">{tab.count}</span>
+          </button>
+        ))}
+      </div>
+
+      {activeTab === 'orders' && (
+      <section
+        className="admin-section"
+        role="tabpanel"
+        id="admin-panel-orders"
+        aria-labelledby="admin-tab-orders"
+      >
         <div className="admin-section-heading">
           <div>
             <h2>Order Management</h2>
             <p>Update order status as orders move through preparation and pickup.</p>
           </div>
-          <span className="admin-count">{orders.length} orders</span>
+          <div className="admin-heading-actions">
+            {lastUpdated && (
+              <span className="admin-updated">
+                Updated {lastUpdated.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+              </span>
+            )}
+            <button
+              type="button"
+              className="admin-refresh-button"
+              onClick={handleRefreshOrders}
+              disabled={refreshing}
+            >
+              <span className={`admin-refresh-icon ${refreshing ? 'spinning' : ''}`} aria-hidden="true">↻</span>
+              {refreshing ? 'Refreshing…' : 'Refresh'}
+            </button>
+          </div>
         </div>
 
         {orders.length === 0 ? (
@@ -161,14 +223,20 @@ export default function AdminPage() {
           </div>
         )}
       </section>
+      )}
 
-      <section className="admin-section">
+      {activeTab === 'menu' && (
+      <section
+        className="admin-section"
+        role="tabpanel"
+        id="admin-panel-menu"
+        aria-labelledby="admin-tab-menu"
+      >
         <div className="admin-section-heading">
           <div>
             <h2>Menu &amp; Inventory</h2>
             <p>Restock items here. Stock is deducted when a customer places an order.</p>
           </div>
-          <span className="admin-count">{menuItems.length} menu items</span>
         </div>
 
         <div className="admin-inventory-list">
@@ -224,6 +292,7 @@ export default function AdminPage() {
           <button type="submit" className="admin-add-button">Add Item</button>
         </form>
       </section>
+      )}
     </div>
   );
 }

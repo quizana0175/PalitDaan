@@ -124,7 +124,7 @@ function createFakeAppwrite() {
 }
 
 const signup = {
-  idNumber: '21-0001', email: 'Test@Example.com', firstName: 'Test', lastName: 'User', password: 'secret123',
+  idNumber: '21-0001', email: 'Test@Example.com', firstName: 'Test', lastName: 'User', password: 'Secret#123',
 };
 
 let fake;
@@ -164,8 +164,14 @@ describe('register', () => {
     await expect(registerCustomer({ idNumber: '21-0002' })).rejects.toThrow('email address');
   });
 
-  test('rejects short passwords and missing fields', async () => {
-    await expect(registerCustomer({ password: 'short' })).rejects.toBeInstanceOf(ApiError);
+  test('enforces password rules on the server', async () => {
+    await expect(registerCustomer({ password: 'Ab#1' })).rejects.toThrow('8–64 characters');
+    await expect(registerCustomer({ password: 'secret#123' })).rejects.toThrow('uppercase');
+    await expect(registerCustomer({ password: 'Secret1234' })).rejects.toThrow('symbol');
+    await expect(registerCustomer({ password: 'Aa#21-0001' })).rejects.toThrow('ID number');
+  });
+
+  test('rejects missing fields', async () => {
     await expect(registerCustomer({ firstName: '', lastName: '' })).rejects.toBeInstanceOf(ApiError);
   });
 });

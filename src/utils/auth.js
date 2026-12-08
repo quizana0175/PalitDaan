@@ -1,3 +1,4 @@
+import { validatePassword } from './password';
 import { appwrite, ADMIN_TEAM, DATABASE_ID, TABLES, callApi, errorMessage } from '../lib/appwriteClient';
 
 // Accounts and sessions.
@@ -48,12 +49,12 @@ function normaliseRegistration({ idNumber, email, firstName, lastName, password,
     return { error: 'Please complete all required fields.' };
   }
 
-  if (confirmPassword && password !== confirmPassword) {
-    return { error: 'Passwords do not match.' };
-  }
-
-  if (password.length < 6) {
-    return { error: 'Password must be at least 6 characters.' };
+  const passwordError = validatePassword(password, {
+    idNumber: profileId,
+    ...(confirmPassword !== undefined ? { confirmPassword } : {}),
+  });
+  if (passwordError) {
+    return { error: passwordError };
   }
 
   return {
@@ -225,10 +226,6 @@ async function loadAppwriteProfile() {
 }
 
 async function registerAppwrite(fields) {
-  if (fields.password.length < 8) {
-    return { success: false, message: 'Password must be at least 8 characters.' };
-  }
-
   try {
     await callApi('register', {
       idNumber: fields.profileId,

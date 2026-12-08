@@ -57,7 +57,7 @@ const orderRow = {
 
 const validSignup = {
   idNumber: '21-0001', email: 'Test@Example.com', firstName: 'Test', lastName: 'User',
-  password: 'secret123', confirmPassword: 'secret123',
+  password: 'Secret#123', confirmPassword: 'Secret#123',
 };
 
 function logInAs(user) {
@@ -78,12 +78,12 @@ describe('auth via Appwrite', () => {
 
     expect(result.success).toBe(true);
     expect(callApi).toHaveBeenCalledWith('register', {
-      idNumber: '21-0001', email: 'test@example.com', firstName: 'Test', lastName: 'User', password: 'secret123',
+      idNumber: '21-0001', email: 'test@example.com', firstName: 'Test', lastName: 'User', password: 'Secret#123',
     });
   });
 
-  test('requires 8-character passwords (Appwrite minimum)', async () => {
-    const result = await registerUser({ ...validSignup, password: 'short12', confirmPassword: 'short12' });
+  test('checks password rules before calling the server', async () => {
+    const result = await registerUser({ ...validSignup, password: 'weakpassword', confirmPassword: 'weakpassword' });
     expect(result.success).toBe(false);
     expect(callApi).not.toHaveBeenCalled();
   });
@@ -101,11 +101,11 @@ describe('auth via Appwrite', () => {
     appwrite.db.getRow.mockResolvedValueOnce(profileRow);
     appwrite.teams.list.mockResolvedValueOnce({ teams: [{ $id: 'admins' }] });
 
-    const result = await loginUser({ idNumber: '21-0001', password: 'secret123' });
+    const result = await loginUser({ idNumber: '21-0001', password: 'Secret#123' });
 
     expect(result.success).toBe(true);
     expect(callApi).toHaveBeenCalledWith('emailForIdNumber', { idNumber: '21-0001' });
-    expect(appwrite.account.createEmailPasswordSession).toHaveBeenCalledWith({ email: 'test@example.com', password: 'secret123' });
+    expect(appwrite.account.createEmailPasswordSession).toHaveBeenCalledWith({ email: 'test@example.com', password: 'Secret#123' });
     expect(appwrite.db.getRow).toHaveBeenCalledWith({ databaseId: 'palitdaan', tableId: 'profiles', rowId: 'user-1' });
     expect(getCurrentUser()).toMatchObject({ id: 'user-1', idNumber: '21-0001', fullName: 'Test User', role: 'admin' });
   });
@@ -117,13 +117,13 @@ describe('auth via Appwrite', () => {
     appwrite.db.getRow.mockResolvedValueOnce(profileRow);
     appwrite.teams.list.mockResolvedValueOnce({ teams: [] });
 
-    const result = await loginUser({ idNumber: '21-0001', password: 'secret123' });
+    const result = await loginUser({ idNumber: '21-0001', password: 'Secret#123' });
     expect(result.user.role).toBe('customer');
   });
 
   test('reports an unknown ID number', async () => {
     callApi.mockResolvedValueOnce({ ok: true, email: null });
-    const result = await loginUser({ idNumber: 'nobody', password: 'secret123' });
+    const result = await loginUser({ idNumber: 'nobody', password: 'Secret#123' });
     expect(result.message).toMatch(/not found/i);
     expect(appwrite.account.createEmailPasswordSession).not.toHaveBeenCalled();
   });

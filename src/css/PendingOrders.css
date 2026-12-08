@@ -1,7 +1,7 @@
 .pending-orders-container {
     padding: 20px;
-    font-family: system-ui, -apple-system, sans-serif;
-    color: #333;
+    font-family: var(--pd-font-body);
+    color: var(--pd-ink);
 }
 
 .po-title {
@@ -20,12 +20,12 @@
 
 .po-empty-state p {
     font-size: 1.2rem;
-    color: #666;
+    color: var(--pd-muted);
     margin-bottom: 20px;
 }
 
 .po-order-btn {
-    background-color: #174C35;
+    background-color: var(--pd-primary);
     color: white;
     border: none;
     padding: 12px 30px;
@@ -57,27 +57,27 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
-    border-left: 6px solid #174C35;
+    border-left: 6px solid var(--pd-primary);
 }
 
 .po-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--pd-border);
     padding-bottom: 12px;
 }
 
 .po-order-id {
     font-weight: 800;
     font-size: 1.1rem;
-    color: #1a1a1a;
+    color: var(--pd-ink);
     margin-right: 10px;
 }
 
 .po-order-date {
     font-size: 0.85rem;
-    color: #888;
+    color: var(--pd-muted);
 }
 
 .po-status-badge {
@@ -89,13 +89,13 @@
 }
 
 .po-status-badge.pending-payment {
-    background-color: #fef3c7;
-    color: #d97706;
+    background-color: var(--pd-warning-soft);
+    color: var(--pd-warning);
 }
 
 .po-status-badge.paid-&-preparing {
-    background-color: #dcfce7;
-    color: #15803d;
+    background-color: var(--pd-success-soft);
+    color: var(--pd-success);
 }
 
 /* Items section */
@@ -119,34 +119,34 @@
 
 .po-item-qty {
     font-weight: 700;
-    color: #174C35;
+    color: var(--pd-primary);
 }
 
 .po-item-name {
-    color: #1a1a1a;
+    color: var(--pd-ink);
     font-weight: 500;
 }
 
 .po-item-allergens {
     font-size: 0.85rem;
-    color: #d9534f;
+    color: var(--pd-danger);
 }
 
 .po-item-price {
     font-weight: 600;
-    color: #444;
+    color: var(--pd-ink-soft);
 }
 
 /* Notes section */
 .po-notes-section {
-    background: #F3F7F4;
+    background: var(--pd-sage-100);
     padding: 10px 14px;
     border-radius: 8px;
     font-size: 0.9rem;
 }
 
 .po-notes-section strong {
-    color: #7a5a4f;
+    color: var(--pd-muted);
     display: block;
     margin-bottom: 4px;
 }
@@ -158,7 +158,7 @@
 
 .po-notes-section li {
     margin-bottom: 2px;
-    color: #555;
+    color: var(--pd-ink-soft);
 }
 
 /* Card Footer */
@@ -166,7 +166,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--pd-border);
     padding-top: 12px;
     margin-top: 5px;
 }
@@ -178,17 +178,17 @@
 
 .po-total span:first-child {
     font-size: 0.85rem;
-    color: #666;
+    color: var(--pd-muted);
 }
 
 .po-total-amount {
     font-size: 1.3rem;
     font-weight: 800;
-    color: #174C35;
+    color: var(--pd-primary);
 }
 
 .po-pay-btn {
-    background-color: #15803d;
+    background-color: var(--pd-success);
     color: white;
     border: none;
     padding: 10px 18px;
@@ -202,5 +202,76 @@
 
 .po-pay-btn:hover {
     transform: translateY(-1px);
-    background-color: #166534;
+    background-color: var(--pd-success);
+}
+
+/* ── Elegant theme refinements ── */
+.po-title {
+    font-family: var(--pd-font-display);
+    font-weight: 600;
+    color: var(--pd-ink);
+}
+
+.po-card {
+    background: var(--pd-surface);
+    border: 1px solid var(--pd-border);
+    border-radius: var(--pd-radius-lg);
+    box-shadow: var(--pd-shadow-sm);
+}
+
+.po-order-id,
+.po-total-amount {
+    font-family: var(--pd-font-display);
+    color: var(--pd-forest-800);
+}
+
+.po-status-badge {
+    border-radius: var(--pd-radius-pill);
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: var(--pd-sage-100);
+    color: var(--pd-forest-700);
+}
+
+.po-status-badge.pending-payment {
+    background: var(--pd-warning-soft);
+    color: var(--pd-warning);
+}
+
+.po-notes-section {
+    border-left: 3px solid var(--pd-gold);
+    border-radius: var(--pd-radius-sm);
+    background: var(--pd-surface-muted);
+}
+
+.po-pay-btn,
+.po-order-btn {
+    border: none;
+    border-radius: var(--pd-radius-pill);
+    background: var(--pd-primary);
+    color: var(--pd-on-primary);
+    font-weight: 600;
+    box-shadow: 0 8px 18px rgba(23, 67, 47, 0.22);
+}
+
+.po-pay-btn:hover,
+.po-order-btn:hover {
+    background: var(--pd-primary-hover);
+}
+
+.po-empty-state {
+    border: 1px dashed var(--pd-border-strong);
+    border-radius: var(--pd-radius-lg);
+    background: var(--pd-surface-muted);
+}
+
+.po-error {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: var(--pd-radius-sm);
+    background: var(--pd-danger-soft);
+    color: var(--pd-danger);
+    font-weight: 500;
 }

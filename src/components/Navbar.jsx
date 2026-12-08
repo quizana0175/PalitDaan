@@ -1,8 +1,15 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { logoutUser } from '../utils/auth';
 import '../css/Navbar.css';
 
 export default function Navbar({ toggleSidebar }) {
     const location = useLocation();
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        await logoutUser();
+        navigate('/login', { replace: true });
+    };
 
     const isActive = (path) => {
         if (path === '/orders') {
@@ -42,6 +49,9 @@ export default function Navbar({ toggleSidebar }) {
                 <Link className={`navbar-link ${isActive('/menu') ? 'active' : ''}`} to="/menu">Menu</Link>
                 <Link className={`navbar-link ${isActive('/orders') ? 'active' : ''}`} to="/orders">Orders</Link>
                 <Link className={`navbar-link ${isActive('/profile') ? 'active' : ''}`} to="/profile">Profile</Link>
+                <button type="button" className="navbar-link navbar-logout" onClick={handleLogout}>
+                    Logout
+                </button>
             </div>
         </div>
     );

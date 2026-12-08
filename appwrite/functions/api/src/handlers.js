@@ -27,6 +27,28 @@ function text(value, max) {
   return String(value ?? '').trim().slice(0, max);
 }
 
+// Same rules as src/utils/password.js (the browser checks first; this is the
+// check that can't be skipped). Keep the two in sync.
+const PASSWORD_RULES = [
+  [(pw) => pw.length >= 8 && pw.length <= 64, '8–64 characters'],
+  [(pw) => /[A-Z]/.test(pw), 'an uppercase letter (A–Z)'],
+  [(pw) => /[a-z]/.test(pw), 'a lowercase letter (a–z)'],
+  [(pw) => /[0-9]/.test(pw), 'a number (0–9)'],
+  [(pw) => /[^A-Za-z0-9\s]/.test(pw), 'a symbol (e.g. ! @ # $ %)'],
+  [(pw) => pw.length > 0 && !/\s/.test(pw), 'no spaces'],
+];
+
+export function validatePassword(password, idNumber) {
+  const failed = PASSWORD_RULES.find(([test]) => !test(password));
+  if (failed) {
+    return `Password must have: ${failed[1]}.`;
+  }
+  if (idNumber && password.toLowerCase().includes(idNumber.toLowerCase())) {
+    return 'Password must not contain your ID number.';
+  }
+  return null;
+}
+
 // ─── Public actions (no login needed) ────────────────────────
 
 // Create the Appwrite user and their profile row.
@@ -41,8 +63,9 @@ export async function register({ db, users, ID, Permission, Role, Query }, body)
   if (!idNumber || !email || !password || !fullName) {
     throw new ApiError('Please complete all required fields.');
   }
-  if (password.length < 8) {
-    throw new ApiError('Password must be at least 8 characters.');
+  const passwordError = validatePassword(password, idNumber);
+  if (passwordError) {
+    throw new ApiError(passwordError);
   }
 
   const taken = await db.listRows({

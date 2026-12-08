@@ -12,8 +12,8 @@ const validUser = {
   email: 'Tester@Example.com',
   firstName: 'Test',
   lastName: 'User',
-  password: 'secret1',
-  confirmPassword: 'secret1',
+  password: 'Secret#123',
+  confirmPassword: 'Secret#123',
 };
 
 beforeEach(() => {
@@ -39,9 +39,24 @@ describe('registerUser (AUTH-01)', () => {
     expect(result).toEqual({ success: false, message: 'Passwords do not match.' });
   });
 
-  test('rejects passwords shorter than 6 characters', async () => {
-    const result = await registerUser({ ...validUser, password: '12345', confirmPassword: '12345' });
+  test.each([
+    ['too short', 'Ab#1'],
+    ['no uppercase', 'secret#123'],
+    ['no lowercase', 'SECRET#123'],
+    ['no number', 'Secret#abc'],
+    ['no symbol', 'Secret1234'],
+    ['a space', 'Secret #123'],
+    ['too long', `Aa#1${'x'.repeat(61)}`],
+  ])('rejects a password with %s', async (_, password) => {
+    const result = await registerUser({ ...validUser, password, confirmPassword: password });
     expect(result.success).toBe(false);
+    expect(result.message).toMatch(/password must/i);
+  });
+
+  test('rejects a password containing the ID number', async () => {
+    const password = 'Aa#21-0001-001';
+    const result = await registerUser({ ...validUser, password, confirmPassword: password });
+    expect(result).toEqual({ success: false, message: 'Password must not contain your ID number.' });
   });
 
   test('rejects duplicate ID numbers and emails', async () => {

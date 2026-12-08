@@ -48,7 +48,7 @@ Status reflects the current state of the repository (`main`).
 - **User story:** As a customer, I want to create an account using my ID number and email so that my orders are linked to me.
 - **Acceptance criteria:**
   - All required fields (ID number, email, first/last name, password) must be filled, otherwise an error is shown.
-  - Password must be at least 6 characters and match the confirmation field.
+  - Password must be 8–64 characters with an uppercase letter, a lowercase letter, a number and a symbol, no spaces, must not contain the ID number, and must match the confirmation field. The form shows each rule live and enables Sign up only when all pass; the server checks the rules again in Appwrite mode.
   - Duplicate ID numbers or emails are rejected with a clear message.
   - On success the user can log in with the new credentials.
 - **Dependencies:** none
@@ -166,8 +166,8 @@ Status reflects the current state of the repository (`main`).
 ### EPIC PROF — Profile & Dashboard
 
 #### PROF-01 — Customer dashboard (S) — *Implemented*
-- **User story:** As a customer, I want a home dashboard with popular picks so that I can start an order quickly.
-- **Acceptance criteria:** Dashboard shows a greeting, popular items and a shortcut to the menu.
+- **User story:** As a customer, I want the whole menu and my previous purchases on the dashboard so that I can order quickly without extra clicks.
+- **Acceptance criteria:** Dashboard shows a greeting, a cart shortcut, every menu item with stock and an "Ibutang sa cart" button, and a "Palit ka ani ug balik?" section listing up to 4 items from past orders (most recent first, only items still on the menu). Logout is in the top bar beside Profile.
 - **Dependencies:** MENU-01
 
 #### PROF-02 — Profile settings (S) — *Implemented*

@@ -15,8 +15,8 @@ export default function PalitDaan() {
             display: 'flex',
             flexDirection: 'column',
             minHeight: '100vh',
-            fontFamily: 'system-ui, -apple-system, sans-serif',
-            backgroundColor: '#E8F1EB' 
+            fontFamily: 'var(--pd-font-body)',
+            backgroundColor: 'var(--pd-ivory)'
         }}>
             <Navbar toggleSidebar={toggleSidebar} />
             <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>

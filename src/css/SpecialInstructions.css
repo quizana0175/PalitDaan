@@ -16,53 +16,53 @@
 .si-title {
     font-size: 42px;
     font-weight: 800;
-    color: #111111;
+    color: var(--pd-ink);
     margin: 0 0 8px 0;
 }
 
 .si-subtitle {
     font-size: 16px;
-    color: #666666;
+    color: var(--pd-muted);
     margin: 0 0 35px 0;
 }
 
 .si-section-title {
     font-size: 20px;
     font-weight: 700;
-    color: #222222;
+    color: var(--pd-ink);
     margin: 0 0 15px 0;
 }
 
 .si-section-title-spaced {
     font-size: 20px;
     font-weight: 700;
-    color: #222222;
+    color: var(--pd-ink);
     margin: 35px 0 5px 0;
 }
 
 .si-hint {
     font-size: 14px;
-    color: #666666;
+    color: var(--pd-muted);
     margin: 0 0 18px 0;
 }
 
 .si-textarea {
     width: 100%;
-    background-color: #f2f2f2;
+    background-color: var(--pd-border);
     border: 2px solid transparent;
     border-radius: 12px;
     padding: 18px;
     font-size: 16px;
     resize: none;
     outline: none;
-    color: #333333;
+    color: var(--pd-ink);
     box-sizing: border-box;
     transition: border-color 0.2s ease, background-color 0.2s ease;
     font-family: inherit;
 }
 
 .si-textarea:focus {
-    border-color: #2F7D52;
+    border-color: var(--pd-forest-500);
     background-color: #ffffff;
 }
 
@@ -74,8 +74,8 @@
 }
 
 .si-allergen-btn {
-    background-color: #ececec;
-    color: #555555;
+    background-color: var(--pd-border);
+    color: var(--pd-ink-soft);
     border: none;
     border-radius: 12px;
     padding: 12px 24px;
@@ -90,7 +90,7 @@
 }
 
 .si-allergen-btn.selected {
-    background-color: #2F7D52;
+    background-color: var(--pd-forest-500);
     color: #ffffff;
     box-shadow: 0 4px 6px rgba(47, 125, 82, 0.2);
 }
@@ -102,7 +102,7 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background-color: #b0b0b0;
+    background-color: var(--pd-muted);
     color: #ffffff;
     font-size: 11px;
     font-weight: bold;
@@ -110,7 +110,7 @@
 
 .si-allergen-icon.selected {
     background-color: #ffffff;
-    color: #2F7D52;
+    color: var(--pd-forest-500);
 }
 
 .si-right {
@@ -120,7 +120,7 @@
 }
 
 .si-summary-card {
-    background-color: #f2f2f2;
+    background-color: var(--pd-border);
     border-radius: 16px;
     padding: 30px 24px;
     display: flex;
@@ -133,10 +133,10 @@
 .si-summary-heading {
     font-size: 24px;
     font-weight: 800;
-    color: #111111;
+    color: var(--pd-ink);
     margin: 0 0 10px 0;
     padding-bottom: 12px;
-    border-bottom: 2px solid #222222;
+    border-bottom: 2px solid var(--pd-ink);
 }
 
 .si-summary-item {
@@ -155,23 +155,23 @@
 .si-summary-item-name {
     font-size: 18px;
     font-weight: 800;
-    color: #222222;
+    color: var(--pd-ink);
 }
 
 .si-summary-item-price {
     font-size: 18px;
     font-weight: 800;
-    color: #174C35;
+    color: var(--pd-primary);
 }
 
 .si-summary-item-qty {
     font-size: 14px;
-    color: #888888;
+    color: var(--pd-muted);
     font-weight: bold;
 }
 
 .si-total-row {
-    border-top: 1px solid #dddddd;
+    border-top: 1px solid var(--pd-border);
     padding-top: 20px;
     margin-bottom: 20px;
     display: flex;
@@ -182,18 +182,18 @@
 .si-total-label {
     font-size: 18px;
     font-weight: 800;
-    color: #111111;
+    color: var(--pd-ink);
 }
 
 .si-total-price {
     font-size: 20px;
     font-weight: 800;
-    color: #174C35;
+    color: var(--pd-primary);
 }
 
 .si-confirm-btn {
     width: 100%;
-    background-color: #174C35;
+    background-color: var(--pd-primary);
     color: #ffffff;
     border: none;
     border-radius: 12px;
@@ -206,6 +206,70 @@
 }
 
 .si-confirm-btn:hover {
-    background-color: #103B2A;
+    background-color: var(--pd-forest-900);
     transform: translateY(-1px);
+}
+/* ── Elegant theme refinements ── */
+.si-title {
+    font-family: var(--pd-font-display);
+    font-weight: 600;
+    font-size: 2.4rem;
+    color: var(--pd-ink);
+}
+
+.si-section-title,
+.si-section-title-spaced,
+.si-summary-heading {
+    font-family: var(--pd-font-display);
+    font-weight: 600;
+    color: var(--pd-ink);
+}
+
+.si-textarea {
+    border: 1px solid var(--pd-border-strong);
+    border-radius: var(--pd-radius);
+    background: var(--pd-surface);
+}
+
+.si-allergen-btn {
+    border: 1px solid var(--pd-border-strong);
+    border-radius: var(--pd-radius-pill);
+    background: var(--pd-surface);
+    color: var(--pd-ink-soft);
+}
+
+.si-allergen-btn:hover {
+    border-color: var(--pd-primary);
+}
+
+.si-allergen-btn.selected {
+    border-color: var(--pd-primary);
+    background: var(--pd-sage-100);
+    color: var(--pd-forest-800);
+}
+
+.si-summary-card {
+    background: var(--pd-surface);
+    border: 1px solid var(--pd-border);
+    border-radius: var(--pd-radius-lg);
+    box-shadow: var(--pd-shadow);
+}
+
+.si-total-price,
+.si-summary-item-price {
+    font-family: var(--pd-font-display);
+    color: var(--pd-forest-800);
+}
+
+.si-confirm-btn {
+    border: none;
+    border-radius: var(--pd-radius-pill);
+    background: var(--pd-primary);
+    color: var(--pd-on-primary);
+    font-weight: 600;
+    box-shadow: 0 10px 22px rgba(23, 67, 47, 0.22);
+}
+
+.si-confirm-btn:hover {
+    background: var(--pd-primary-hover);
 }
