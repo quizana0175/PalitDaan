@@ -2,7 +2,12 @@
 
 Palit Daan is a React-based canteen pre-order application. Customers can browse available food, add items to a cart, submit special instructions and allergen notes, place orders, and review their order history and profile.
 
-Administrators can manage order statuses, add menu items, and restock inventory. The app is currently a front-end demonstration: accounts, menu inventory, cart contents, and orders are stored in the browser's local storage. There is no server-side database or production authentication.
+Administrators can manage order statuses, add menu items, and restock inventory.
+
+The app has two data modes:
+
+- **Appwrite mode:** accounts, menu, and orders are stored in an Appwrite database and accessed through Appwrite's REST API. Passwords are handled by Appwrite Auth, table and row permissions control who can read or change what, and an Appwrite Function handles ordering, payment and sign-up. See [Connect to Appwrite](#connect-to-appwrite-rest-api).
+- **Offline demo mode:** used automatically when Appwrite is not configured. Everything is stored in the browser's local storage.
 
 ## Problem
 
@@ -40,11 +45,12 @@ During short breaks between classes, canteen queues are long, popular items sell
 - React Router
 - CSS
 - Node.js and npm
-- Browser local storage for demo data
+- Appwrite: database (TablesDB), Auth, Teams and Functions, through its REST API via the `appwrite` web SDK (`node-appwrite` for the setup script and function)
+- Browser local storage for the offline demo mode and the cart
 
 ## Requirements
 
-- Node.js 18 or later
+- Node.js 20.6 or later (18 is enough for offline mode only)
 - npm (included with Node.js)
 
 ## Run the Project on Windows
@@ -79,9 +85,61 @@ During short breaks between classes, canteen queues are long, popular items sell
 
 Press `Ctrl+C` in the terminal to stop the server (answer `Y` if asked "Terminate batch job?").
 
-## Demo Administrator Account
+Without Appwrite settings the app runs in offline demo mode. To use the database, follow the next section.
 
-On the login screen, enter:
+## Connect to Appwrite (REST API)
+
+You need Node.js 20.6 or later for the setup script.
+
+1. Sign up at [cloud.appwrite.io](https://cloud.appwrite.io) (the Free plan is enough) and create a project named `PalitDaan`.
+2. **Add a Web platform:** in the project overview, click **Add platform → Web** and enter `localhost` as the hostname. Without this, the browser blocks requests to Appwrite.
+3. **Copy the project settings:** in **Settings**, copy the **Project ID** and the **API Endpoint** (for example `https://<region>.cloud.appwrite.io/v1`).
+4. **Create an API key** (**Overview → Integrations → API keys**, or **Settings → API keys**). Give it these scopes: `databases`, `tables`, `columns`, `indexes`, `rows`, `users`, `teams` and `functions` (read and write). This key is secret: it is only used by the setup script.
+5. **Create your local settings file** in the project folder:
+
+   ```bat
+   copy .env.example .env.local
+   ```
+
+   Open `.env.local` and fill in `REACT_APP_APPWRITE_ENDPOINT`, `REACT_APP_APPWRITE_PROJECT_ID` and `APPWRITE_API_KEY`. `.env.local` is git-ignored; never commit it or share the API key.
+6. **Run the setup script.** It creates the database, tables, permissions, the `admins` team and the default menu, and it deploys the `api` function:
+
+   ```bat
+   node --env-file=.env.local appwrite/setup.mjs
+   ```
+
+   It is safe to run again, for example after changing the function code.
+7. **Restart the development server** (`Ctrl+C`, then `npm start`). Environment variables are only read at startup.
+8. **Create an admin:** sign up in the app (for example with ID number `admin`), then run:
+
+   ```bat
+   node --env-file=.env.local appwrite/setup.mjs make-admin admin
+   ```
+
+   Log out and back in to see the **Admin Panel**. You can also add members to the **admins** team in the Appwrite console under **Auth → Teams**.
+
+### REST API endpoints used
+
+The app calls these through the `appwrite` web SDK, which sends HTTPS requests to your Appwrite endpoint (`https://<region>.cloud.appwrite.io/v1`):
+
+| Method & path | Purpose | Who |
+| --- | --- | --- |
+| `POST /functions/api/executions` | Calls the `api` function: `register`, `emailForIdNumber`, `placeOrder`, `payOrder`, `updateProfile` | Anyone (actions check login themselves) |
+| `POST /account/sessions/email` | Log in | Anyone |
+| `DELETE /account/sessions/current` | Log out | Logged in |
+| `GET /account` · `GET /teams` | Current user and admin-team check | Logged in |
+| `GET /tablesdb/palitdaan/tables/profiles/rows/{id}` | Read own profile | Logged in (own row only) |
+| `GET /tablesdb/palitdaan/tables/menu_items/rows` | Read the menu | Anyone |
+| `POST /tablesdb/palitdaan/tables/menu_items/rows` | Add a menu item | Admins |
+| `PATCH /tablesdb/palitdaan/tables/menu_items/rows/{id}/stock/increment` | Restock | Admins |
+| `GET /tablesdb/palitdaan/tables/orders/rows` | Own orders (admins: all orders) | Logged in |
+| `PATCH /tablesdb/palitdaan/tables/orders/rows/{id}` | Change order status | Admins |
+
+The app code is in [src/lib/appwriteClient.js](src/lib/appwriteClient.js) and [src/utils/](src/utils/). The server function is in [appwrite/functions/api/](appwrite/functions/api/), and tables and permissions are defined in [appwrite/setup.mjs](appwrite/setup.mjs).
+
+## Demo Administrator Account (offline mode)
+
+In offline demo mode, on the login screen, enter:
 
 | Field | Value |
 | --- | --- |
@@ -94,7 +152,7 @@ The admin account is initialized in the browser when a user signs in. After logi
 - Restock existing menu items.
 - Add menu items with a name, description, price, starting stock, and optional image URL.
 
-These are demo credentials, not secure production credentials. Passwords and role checks are handled in client-side code and browser storage. Do not use this authentication or local storage for real customer accounts or sensitive data.
+These are demo credentials, not secure production credentials. In offline mode, passwords and role checks are handled in client-side code and browser storage. Do not use offline mode for real customer accounts or sensitive data; use Appwrite mode instead.
 
 ## Useful Commands
 
@@ -117,10 +175,16 @@ PalitDaan/
 │   ├── components/
 │   ├── css/
 │   ├── layouts/
+│   ├── lib/
+│   │   └── appwriteClient.js
 │   ├── pages/
-│   └── utils/
+│   └── utils/            # data layer: Appwrite REST API or localStorage
 │       ├── auth.js
-│       └── menu.js
+│       ├── menu.js
+│       └── orders.js
+├── appwrite/
+│   ├── setup.mjs         # creates tables, permissions, team, menu; deploys the function
+│   └── functions/api/    # server function: sign-up, login lookup, orders, payment, profile
 ├── tests/                # Jest tests
 ├── .env.example
 ├── CONTRIBUTING.md
@@ -133,6 +197,12 @@ PalitDaan/
 - **`'npm' is not recognized as an internal or external command`:** install Node.js, then close and reopen Command Prompt.
 - **`package.json` cannot be found:** change into the project directory (`cd /d <path>`) before running npm.
 - **A dependency is missing:** run `npm install`.
+- **The app still uses offline mode after adding Appwrite settings:** check that the file is named `.env.local` (not `.env.local.txt`) and is in the project folder, then restart `npm start`.
+- **`node: bad option: --env-file`:** update Node.js to 20.6 or later.
+- **Network or CORS errors in the browser console:** add a **Web** platform with hostname `localhost` to your Appwrite project (step 2 above).
+- **"Student ID not found" in Appwrite mode:** that account doesn't exist in Appwrite yet. Sign up again; offline-mode accounts are not copied to Appwrite.
+- **"The server could not complete the request" or "Function with the requested ID could not be found":** run the setup script again and check that it ends with "Setup complete". Build errors are shown in the Appwrite console under **Functions → api → Deployments**.
+- **"not authorized" errors:** make sure you are logged in; admin actions need the account to be in the **admins** team (step 8 above).
 - **Port 3000 is already in use:** stop the other development server, or use the alternate port offered by the start command.
 
 To reinstall exactly the dependencies recorded in the lockfile:

@@ -21,13 +21,19 @@ export default function SignUp() {
         setError('');
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
-        const result = registerUser(form);
+        const result = await registerUser(form);
 
         if (!result.success) {
             setError(result.message);
             return;
+        }
+
+        if (result.message) {
+
+            alert(result.message);
+
         }
 
         navigate('/login');

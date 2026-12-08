@@ -1,33 +1,34 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../css/PendingOrders.css';
+import { fetchPendingOrders, payOrder } from '../utils/orders';
 
 export default function PendingOrders() {
     const navigate = useNavigate();
     const [orders, setOrders] = useState([]);
+    const [error, setError] = useState('');
 
     useEffect(() => {
-        const pending = JSON.parse(localStorage.getItem('pending_orders') || '[]');
-        setOrders(pending);
+        fetchPendingOrders()
+            .then(setOrders)
+            .catch((err) => setError(err.message));
     }, []);
 
-    const simulatePayment = (orderId) => {
-        // Diri gi move and mga order padung sa order_history
-        const pending = JSON.parse(localStorage.getItem('pending_orders') || '[]');
-        const targetOrder = pending.find(o => o.id === orderId);
-
-        if (targetOrder) {
-            const updatedOrder = { ...targetOrder, status: 'Paid & Preparing' };
-            
-            const updatedPending = pending.map(o => o.id === orderId ? updatedOrder : o);
-            setOrders(updatedPending);
-            localStorage.setItem('pending_orders', JSON.stringify(updatedPending));
+    const simulatePayment = async (order) => {
+        const result = await payOrder(order);
+        if (!result.success) {
+            setError(result.message);
+            return;
         }
+
+        setError('');
+        setOrders((current) => current.map((o) => (o.id === order.id ? result.order : o)));
     };
 
     return (
         <div className="pending-orders-container">
             <h1 className="po-title">Active & Pending Orders</h1>
+            {error && <p className="po-error" role="alert">{error}</p>}
 
             {orders.length === 0 ? (
                 <div className="po-empty-state">
@@ -85,7 +86,7 @@ export default function PendingOrders() {
                                 </div>
                                 
                                 {order.status === 'Pending Payment' && (
-                                    <button className="po-pay-btn" onClick={() => simulatePayment(order.id)}>
+                                    <button className="po-pay-btn" onClick={() => simulatePayment(order)}>
                                         Simulate OTC Payment ₱
                                     </button>
                                 )}

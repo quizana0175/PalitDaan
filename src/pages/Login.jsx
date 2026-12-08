@@ -18,9 +18,9 @@ export default function Login() {
         setError('');
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
-        const result = loginUser(form);
+        const result = await loginUser(form);
 
         if (!result.success) {
             setError(result.message);

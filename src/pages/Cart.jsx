@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../css/Cart.css';
-import { getMenuItems, saveMenuItems } from '../utils/menu';
-import { getCurrentUser } from '../utils/auth';
+import { placeOrder } from '../utils/orders';
 
 export default function Cart() {
     const navigate = useNavigate();
@@ -36,46 +35,14 @@ export default function Cart() {
         return cartItems.reduce((sum, item) => sum + (item.food.price * item.quantity), 0);
     };
 
-    const handlePlaceOrder = () => {
+    const handlePlaceOrder = async () => {
         if (cartItems.length === 0) return;
 
-        const menuItems = getMenuItems();
-        const unavailableItem = cartItems.find((cartItem) => {
-            const menuItem = menuItems.find((item) => item.id === cartItem.food.id);
-            return !menuItem || menuItem.stock < cartItem.quantity;
-        });
-
-        if (unavailableItem) {
-            setOrderError(`${unavailableItem.food.name} does not have enough stock. Please update your cart.`);
+        const result = await placeOrder(cartItems);
+        if (!result.success) {
+            setOrderError(result.message);
             return;
         }
-
-        const updatedMenu = menuItems.map((menuItem) => {
-            const orderedItem = cartItems.find((cartItem) => cartItem.food.id === menuItem.id);
-            return orderedItem
-                ? { ...menuItem, stock: menuItem.stock - orderedItem.quantity }
-                : menuItem;
-        });
-        saveMenuItems(updatedMenu);
-
-        // Get sequential order counter
-        const nextOrderNumber = parseInt(localStorage.getItem('order_counter') || '0', 10) + 1;
-        localStorage.setItem('order_counter', nextOrderNumber.toString());
-
-        // Create new order package
-        const newOrder = {
-            id: '#' + nextOrderNumber,
-            date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            items: cartItems,
-            total: calculateTotal(),
-            status: 'Pending Payment',
-            customerName: getCurrentUser()?.fullName || 'Guest',
-        };
-
-        // Save to pending_orders
-        const pendingOrders = JSON.parse(localStorage.getItem('pending_orders') || '[]');
-        pendingOrders.unshift(newOrder); // Add to top of list
-        localStorage.setItem('pending_orders', JSON.stringify(pendingOrders));
 
         // Clear cart
         localStorage.removeItem('cart');

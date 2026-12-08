@@ -24,8 +24,8 @@ export default function ProfileSettings() {
     setProfile((prev) => ({ ...prev, [key]: event.target.value }));
   };
 
-  const handleSave = () => {
-    const result = updateCurrentUser(profile);
+  const handleSave = async () => {
+    const result = await updateCurrentUser(profile);
     alert(result.success ? 'Profile settings saved successfully.' : result.message);
   };
 

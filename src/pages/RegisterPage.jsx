@@ -18,9 +18,9 @@ export default function Register() {
         setError('');
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
-        const result = registerUser(form);
+        const result = await registerUser(form);
 
         if (!result.success) {
             setError(result.message);

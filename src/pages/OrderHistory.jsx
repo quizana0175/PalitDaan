@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import '../css/OrderHistory.css';
+import { fetchOrderHistory } from '../utils/orders';
 
 export default function OrderHistory() {
     const [orders, setOrders] = useState([]);
     const [selectedOrder, setSelectedOrder] = useState(null);
+    const [error, setError] = useState('');
 
     useEffect(() => {
-        const history = JSON.parse(localStorage.getItem('order_history') || '[]');
-        setOrders(history);
+        fetchOrderHistory()
+            .then(setOrders)
+            .catch((err) => setError(err.message));
     }, []);
 
     const formatFoodNames = (orderItems) => {
@@ -24,6 +27,8 @@ export default function OrderHistory() {
                 <h1>Mga Pinalit</h1>
                 <p>Tan-awa ang imo mga nakompleto nga order.</p>
             </div>
+
+            {error && <p className="oh-error" role="alert">{error}</p>}
 
             {orders.length === 0 ? (
                 <div className="oh-empty-state">
